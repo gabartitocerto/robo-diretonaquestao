@@ -1825,8 +1825,8 @@
       "semana": "6",
       "materia": "Notícia • RS",
       "tipo": "Previsto",
-      "data": "2026-11-30",
-      "hora": "19:00",
+      "data": "2026-12-01",
+      "hora": "15:30",
       "titulo": "Pelotas: concurso com 271 vagas previstas em 66 cargos",
       "slides": [
         "posts/N42/slide-1.jpg"
@@ -2628,6 +2628,31 @@
       "video_url": "posts/B06/slide-1.mp4"
     },
     {
+      "id": "R01",
+      "semana": "5",
+      "materia": "Ranking • GCM Alvorada",
+      "tipo": "Ranking",
+      "data": "2026-11-30",
+      "hora": "19:00",
+      "titulo": "GCM Alvorada: descubra sua colocação na prova",
+      "slides": [
+        "posts/R01/slide-1.jpg"
+      ],
+      "story": "posts/R01/story.jpg",
+      "legenda": "posts/R01/legenda.txt",
+      "legenda_texto": "GCM ALVORADA 🚨 Fez a prova no domingo (29/11)? Descubra a sua colocação!\n\nO gabarito oficial preliminar da Legalle já saiu. No nosso ranking você:\n✅ Calcula a sua nota em 1 minuto, de graça (marque as respostas ou digite os acertos)\n✅ Vê a sua posição entre todos que cadastraram a nota (R$ 9,90, Pix ou cartão)\n✅ Descobre se está entre os 120 que vão para o TAF\n✅ Compara com 2023: o último chamado para o TAF fez 54 pontos\n\nA lista atualiza sozinha conforme mais gente cadastra. Quanto mais candidatos, mais perto do real: mande este post para quem fez a prova com você! 👊\n\n📲 Mande RANKING no nosso direct que o link chega na hora.\n\nRanking extraoficial: as notas são informadas pelos próprios candidatos. O resultado oficial é o da banca.\n\n#gcmalvorada #guardamunicipal #alvorada #legalle #concursosrs #concursopublico",
+      "status": "aprovado",
+      "aprovado": true,
+      "aprovado_em": "2026-11-30T17:27:12-03:00",
+      "aprovado_por": "Admin (aprovado no chat)",
+      "publicado_em": null,
+      "media_id": null,
+      "fonte_conferida_em": "2026-11-30",
+      "fonte": "Página do ranking: diretonaquestao.pyetech.com.br/ranking/gcm-alvorada-2026/ (gabarito oficial preliminar da Legalle de 30/11/2026; 120 pré-classificados para o TAF; corte de 2023 = 54 pontos)",
+      "expira_em": "2026-12-15 23:50",
+      "video_url": "posts/R01/slide-1.mp4"
+    },
+    {
       "id": "B07",
       "semana": "5",
       "materia": "Oferta • Black Friday",
@@ -2640,7 +2665,7 @@
       ],
       "story": "posts/B07/story.jpg",
       "legenda": "posts/B07/legenda.txt",
-      "legenda_texto": "ÚLTIMAS HORAS 🚨 O acesso vitalício por R$ 149,90 acaba hoje, às 23h59 (horário de Brasília).\n\nAmanhã o vitalício passa a R$ 297. Se você ia deixar para depois, o depois é agora.\n\n🛡️ Garantia de 7 dias: se não gostar, pede o reembolso e recebe 100% de volta.\n\n📲 Mande BLACK no nosso direct que o link da oferta chega na hora (também está na bio).\n\n#blackfriday #concursopublico #concursosrs #questoesdeconcurso #fundatec #diretonaquestao",
+      "legenda_texto": "ÚLTIMAS HORAS 🚨 O acesso vitalício por R$ 149,90 acaba hoje, às 23h59 (horário de Brasília).\n\nAmanhã o vitalício sai de venda: depois, só nas assinaturas. Se você ia deixar para depois, o depois é agora.\n\n🛡️ Garantia de 7 dias: se não gostar, pede o reembolso e recebe 100% de volta.\n\n📲 Mande BLACK no nosso direct que o link da oferta chega na hora (também está na bio).\n\n#blackfriday #concursopublico #concursosrs #questoesdeconcurso #fundatec #diretonaquestao",
       "status": "aprovado",
       "aprovado": true,
       "aprovado_em": "2026-11-23T02:58:06-03:00",
