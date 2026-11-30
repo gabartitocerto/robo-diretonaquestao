@@ -38,6 +38,7 @@ SELOS = {
     "questao": ("QUESTÃO DO DIA", "#0b1020", "#ffd200"),
     "gratis": ("10 QUESTÕES GRÁTIS", "#15803d", "#fff"),
     "blackfriday": ("BLACK FRIDAY", "#0b1020", "#ffd200"),
+    "ranking": ("RANKING DA PROVA", "#0b1020", "#ffd200"),
 }
 ICO = {
     "cal": '<rect x="3.5" y="5" width="17" height="16" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/><path d="M8 14h2M12 14h2M16 14h.5M8 17.5h2M12 17.5h2"/>',
