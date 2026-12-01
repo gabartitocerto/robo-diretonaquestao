@@ -2680,6 +2680,28 @@
       "expira_em": "2026-12-15 23:50"
     },
     {
+      "id": "R03",
+      "semana": "5",
+      "materia": "Ranking • GCM Alvorada",
+      "tipo": "Engajamento",
+      "data": "2026-11-30",
+      "hora": "20:50",
+      "titulo": "GCM Alvorada: bolão da nota de corte (comente seu palpite)",
+      "slides": [
+        "posts/R03/slide-1.jpg"
+      ],
+      "story": "posts/R03/story.jpg",
+      "legenda": "posts/R03/legenda.txt",
+      "legenda_texto": "BOLÃO DA NOTA DE CORTE 🎯 GCM Alvorada: quantos pontos vai precisar para ficar entre os 120 que vão para o TAF?\n\nComente a LETRA do seu palpite e, se quiser, a sua nota 👇\nA) até 55 pontos\nB) de 56 a 60\nC) de 61 a 65\nD) mais de 65\n\n📌 Prova de domingo (29/11), banca Legalle. O gabarito oficial preliminar já saiu.\n📌 Para passar: no mínimo 50 pontos e pelo menos 1 acerto em cada matéria.\n📌 Vão para o TAF os 120 primeiros.\n\nMarque aqui quem fez a prova com você 👇 Quanto mais palpites, mais perto da realidade.\n\nQuer saber a sua colocação entre os candidatos? Mande RANKING no nosso direct.\n\nÉ só um palpite da galera: a nota de corte oficial sai no resultado da banca.\n\n#gcmalvorada #guardamunicipal #alvorada #legalle #concursosrs #concursopublico",
+      "status": "aprovado",
+      "aprovado": true,
+      "aprovado_em": "2026-11-30T21:00:58-03:00",
+      "aprovado_por": "Admin (aprovado no chat)",
+      "fonte_conferida_em": "2026-11-30",
+      "fonte": "Página do ranking: diretonaquestao.pyetech.com.br/ranking/gcm-alvorada-2026/ (gabarito oficial preliminar da Legalle de 30/11/2026; mínimo de 50 pontos com pelo menos 1 acerto por matéria; 120 pré-classificados para o TAF)",
+      "expira_em": "2026-12-02 23:50"
+    },
+    {
       "id": "B07",
       "semana": "5",
       "materia": "Oferta • Black Friday",
