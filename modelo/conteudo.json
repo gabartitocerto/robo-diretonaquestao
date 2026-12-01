@@ -676,7 +676,7 @@
  {
   "id": "Q05",
   "modelo": "questao",
-  "data": "2026-12-01",
+  "data": "2026-12-13",
   "hora": "19:00",
   "titulo": "Questão do dia: negação do \"todos\"",
   "materia": "Questão • Raciocínio Lógico",
@@ -2772,5 +2772,303 @@
   "pe_dir": "Ranking extraoficial,<br>com as notas dos candidatos",
   "expira_em": "2026-12-15 23:50",
   "legenda": "GCM ALVORADA 🚨 Fez a prova no domingo (29/11)? Descubra a sua colocação!\n\nO gabarito oficial preliminar da Legalle já saiu. No nosso ranking você:\n✅ Calcula a sua nota em 1 minuto, de graça (marque as respostas ou digite os acertos)\n✅ Vê a sua posição entre todos que cadastraram a nota (R$ 9,90, Pix ou cartão)\n✅ Descobre se está entre os 120 que vão para o TAF\n✅ Compara com 2023: o último chamado para o TAF fez 54 pontos\n\nA lista atualiza sozinha conforme mais gente cadastra. Quanto mais candidatos, mais perto do real: mande este post para quem fez a prova com você! 👊\n\n📲 Mande RANKING no nosso direct que o link chega na hora.\n\nRanking extraoficial: as notas são informadas pelos próprios candidatos. O resultado oficial é o da banca.\n\n#gcmalvorada #guardamunicipal #alvorada #legalle #concursosrs #concursopublico"
+ },
+ {
+  "modelo": "noticia",
+  "materia": "Notícia • RS",
+  "regiao": "RS",
+  "banca": "Fundatec",
+  "orgao": "PREFEITURA DE CAMPINAS DO SUL",
+  "local": "Campinas do Sul • RS",
+  "fonte_conferida_em": "2026-12-01",
+  "semana": "6",
+  "id": "N51",
+  "data": "2026-12-01",
+  "hora": "19:00",
+  "expira_em": "2026-12-14 12:00",
+  "titulo": "Campinas do Sul: 44 vagas, 25 delas para professor",
+  "tipo": "Edital publicado",
+  "fonte_fila": "Edital de Abertura nº 001/2026 (Concurso Público nº 006/2026) da Prefeitura de Campinas do Sul • Fundatec",
+  "selo": "edital",
+  "cargo": "Serviços Gerais, Monitor e Motorista",
+  "tam_cargo": 66,
+  "rotulo_salario": "Vencimento<br>básico",
+  "salario": "R$ 1.358,03 a R$ 5.608,70",
+  "tam_salario": 50,
+  "faixa": "FUNDAMENTAL, MÉDIO E SUPERIOR • 44 VAGAS",
+  "linhas": [
+   [
+    "cal",
+    "Inscrições",
+    "até 14/12/2026, às 17h"
+   ],
+   [
+    "taxa",
+    "Taxa de inscrição",
+    "R$ 100 • R$ 140 • R$ 180"
+   ],
+   [
+    "prova",
+    "Prova objetiva (data provável)",
+    "10/01/2027"
+   ]
+  ],
+  "fonte": "Edital de Abertura nº 001/2026 (fundatec.org.br)",
+  "legenda": "EDITAL PUBLICADO: a Prefeitura de Campinas do Sul/RS abriu concurso com 44 vagas imediatas e cadastro reserva em 15 cargos.\n\nOnde estão as vagas:\n🏫 Professor: 25 (superior) • R$ 2.565,31 (20h)\n🧹 Serviços Gerais: 5 (fundamental incompleto) • R$ 1.358,03*\n👶 Monitor de Educação Infantil: 5 (médio/magistério) • R$ 2.132,10\n🚜 Operador de Máquinas: 2 e Motorista: 1 (fundamental incompleto + CNH D) • R$ 1.901,24\n🗂️ Agente Administrativo: 1 (médio) • R$ 2.335,81\n🎓 Mais 4 vagas de nível superior e 1 de técnico em enfermagem\n\n💰 Vencimentos de R$ 1.358,03 a R$ 5.608,70\n🗓️ Inscrições: de 30/11 a 14/12/2026, às 17h, no site da Fundatec\n💳 Taxas: R$ 100 (fundamental), R$ 140 (médio/técnico) e R$ 180 (superior)\n📝 Prova objetiva: data provável em 10/01/2027\n\n*O edital prevê complemento até o salário mínimo nacional.\n\n📰 Fonte: Edital de Abertura nº 001/2026 (Concurso Público nº 006/2026) da Prefeitura de Campinas do Sul, organizado pela Fundatec (fundatec.org.br). Leia o edital antes de se inscrever.\n\n📌 Mande para quem mora na região e procura concurso de nível fundamental.\n📲 Quer 10 questões grátis? Mande QUERO no nosso direct que o link chega na hora (também está na bio).\n\n#campinasdosul #concursosrs #fundatec #concursoprefeitura #concursopublico #editalpublicado"
+ },
+ {
+  "modelo": "noticia",
+  "materia": "Notícia • RS",
+  "regiao": "RS",
+  "banca": "Fundatec",
+  "orgao": "PREFEITURA DE CAMPINAS DO SUL",
+  "local": "Campinas do Sul • RS",
+  "fonte_conferida_em": "2026-12-01",
+  "semana": "6",
+  "id": "N52",
+  "data": "2026-12-13",
+  "hora": "12:15",
+  "expira_em": "2026-12-14 12:00",
+  "titulo": "Campinas do Sul: inscrições terminam amanhã (14/12)",
+  "tipo": "Últimos dias",
+  "fonte_fila": "Edital de Abertura nº 001/2026 (Concurso Público nº 006/2026) da Prefeitura de Campinas do Sul • Fundatec",
+  "selo": "ultimos",
+  "cargo": "44 vagas, 25 delas para professor",
+  "tam_cargo": 66,
+  "rotulo_salario": "Vencimento<br>básico",
+  "salario": "R$ 1.358,03 a R$ 5.608,70",
+  "tam_salario": 50,
+  "faixa": "FUNDAMENTAL, MÉDIO E SUPERIOR",
+  "linhas": [
+   [
+    "cal",
+    "Inscrições",
+    "até amanhã, 14/12/2026, às 17h"
+   ],
+   [
+    "taxa",
+    "Taxa de inscrição",
+    "R$ 100 • R$ 140 • R$ 180"
+   ],
+   [
+    "prova",
+    "Prova objetiva (data provável)",
+    "10/01/2027"
+   ]
+  ],
+  "fonte": "Edital de Abertura nº 001/2026 (fundatec.org.br)",
+  "legenda": "ÚLTIMOS DIAS: as inscrições do concurso da Prefeitura de Campinas do Sul/RS terminam amanhã, segunda-feira (14/12), às 17h.\n\n🏫 Professor: 25 vagas (superior)\n🧹 Serviços Gerais: 5 vagas (fundamental incompleto)\n👶 Monitor de Educação Infantil: 5 vagas (médio/magistério)\n🚜 Operador de Máquinas: 2 e Motorista: 1 (fundamental incompleto + CNH D)\n🎓 Outras vagas de nível médio, técnico e superior, mais cadastro reserva\n\n💰 Vencimentos de R$ 1.358,03 a R$ 5.608,70\n💳 Taxas: R$ 100 (fundamental), R$ 140 (médio/técnico) e R$ 180 (superior)\n📝 Prova objetiva: data provável em 10/01/2027\n\n📰 Fonte: Edital de Abertura nº 001/2026 da Prefeitura de Campinas do Sul, organizado pela Fundatec (fundatec.org.br). Leia o edital antes de se inscrever.\n\n📌 Mande para quem ainda não se inscreveu.\n📲 Quer 10 questões grátis? Mande QUERO no nosso direct que o link chega na hora (também está na bio).\n\n#campinasdosul #concursosrs #fundatec #concursoprefeitura #concursopublico #ultimosdias"
+ },
+ {
+  "id": "Q31",
+  "modelo": "questao",
+  "data": "2026-12-13",
+  "hora": "09:00",
+  "titulo": "Questão do dia: meio ou meia?",
+  "materia": "Questão • Português",
+  "tipo": "Questão do dia",
+  "fonte_fila": "Questão inédita do app Direto na Questão (estilo Legalle) • Meio (advérbio) é invariável; meio/meia (numeral) concorda com o substantivo.",
+  "fonte_conferida_em": "2026-12-01",
+  "selo": "questao",
+  "regiao": "PORTUGUÊS",
+  "semana": "9",
+  "questao": {
+   "chip": "Português • meio ou meia • estilo Legalle",
+   "enunciado": "Assinale a alternativa em que a palavra “meio” ou “meia” está empregada de acordo com a norma-padrão.",
+   "alternativas": [
+    "Ela chegou meia cansada à prova.",
+    "Elas ficaram meio nervosas antes da prova.",
+    "Eles estavam meios preocupados com o resultado.",
+    "As candidatas saíram meias confusas da sala.",
+    "Comprei meio quilos de arroz."
+   ],
+   "correta": 1,
+   "tam_explicacao": 34,
+   "explicacao": "Antes de adjetivo, “meio” significa “um pouco” e é <b>advérbio</b>: fica sempre invariável. Por isso: “elas ficaram <b>meio</b> nervosas”.<br><br>“Meia” só varia quando é numeral (metade): “meia hora”, “meio quilo”.",
+   "fundamento": "Meio (advérbio) é invariável; meio/meia (numeral) concorda com o substantivo."
+  },
+  "legenda": "QUESTÃO DO DIA 🧠 Meio nervosa ou meia nervosa? Você acerta?\n\nResponda nos comentários (A, B, C, D ou E) antes de arrastar para o lado. O gabarito comentado está no segundo slide.\n\nQuestão inédita, feita no estilo da banca Legalle (não é de prova oficial).\n\n📲 Quer 10 questões grátis? Mande QUERO no nosso direct que o link chega na hora (também está na bio).\n📌 Salve para revisar e mande para quem estuda com você.\n\n#questaodeconcurso #portugues #concordancia #legalle #concursopublico"
+ },
+ {
+  "id": "Q32",
+  "modelo": "questao",
+  "data": "2026-12-14",
+  "hora": "08:00",
+  "titulo": "Questão do dia: conjuntos e inglês/espanhol",
+  "materia": "Questão • Raciocínio Lógico",
+  "tipo": "Questão do dia",
+  "fonte_fila": "Questão inédita do app Direto na Questão (estilo FCC) • Conjuntos: n(A∪B) = n(A) + n(B) − n(A∩B).",
+  "fonte_conferida_em": "2026-12-01",
+  "selo": "questao",
+  "regiao": "RACIOCÍNIO LÓGICO",
+  "semana": "9",
+  "questao": {
+   "chip": "Raciocínio Lógico • conjuntos • estilo FCC",
+   "enunciado": "Em um grupo de 40 servidores, 25 falam inglês, 20 falam espanhol e 5 não falam nenhum dos dois idiomas. O número de servidores que falam os dois idiomas é:",
+   "alternativas": [
+    "5.",
+    "10.",
+    "12.",
+    "15.",
+    "20."
+   ],
+   "correta": 1,
+   "tam_explicacao": 34,
+   "explicacao": "Falam algum idioma: 40 − 5 = <b>35</b>.<br><br>Como 25 + 20 = 45 conta os dois idiomas duas vezes, o excesso é 45 − 35 = <b>10</b>. Logo, 10 servidores falam os dois.",
+   "fundamento": "Conjuntos: n(A∪B) = n(A) + n(B) − n(A∩B)."
+  },
+  "legenda": "QUESTÃO DO DIA 🧠 Conjuntos caem em quase toda prova. Você acerta?\n\nResponda nos comentários (A, B, C, D ou E) antes de arrastar para o lado. O gabarito comentado está no segundo slide.\n\nQuestão inédita, feita no estilo da banca FCC (não é de prova oficial).\n\n📲 Quer 10 questões grátis? Mande QUERO no nosso direct que o link chega na hora (também está na bio).\n📌 Salve para revisar e mande para quem estuda com você.\n\n#questaodeconcurso #raciociniologico #conjuntos #fcc #concursopublico"
+ },
+ {
+  "id": "Q33",
+  "modelo": "questao",
+  "data": "2026-12-14",
+  "hora": "12:15",
+  "titulo": "Questão do dia: pessoas com deficiência nos cargos públicos",
+  "materia": "Questão • Dir. Constitucional",
+  "tipo": "Questão do dia",
+  "fonte_fila": "Questão inédita do app Direto na Questão (estilo Objetiva) • CF, art. 37, VIII.",
+  "fonte_conferida_em": "2026-12-01",
+  "selo": "questao",
+  "regiao": "DIR. CONSTITUCIONAL",
+  "semana": "9",
+  "questao": {
+   "chip": "Dir. Constitucional • art. 37, VIII • estilo Objetiva",
+   "enunciado": "De acordo com o art. 37 da Constituição Federal, sobre a reserva de cargos públicos para pessoas com deficiência:",
+   "alternativas": [
+    "É vedado o acesso de pessoas com deficiência a cargos efetivos.",
+    "A lei reservará percentual dos cargos e empregos públicos para elas e definirá os critérios de sua admissão.",
+    "A reserva vale apenas para cargos em comissão.",
+    "A reserva depende da vontade de cada banca examinadora, sem previsão em lei.",
+    "Cada concurso deve reservar, obrigatoriamente, 50% das vagas para elas."
+   ],
+   "correta": 1,
+   "tam_explicacao": 34,
+   "explicacao": "O art. 37, VIII, da CF manda a <b>lei</b> reservar percentual dos cargos e empregos públicos para pessoas com deficiência e definir os critérios de admissão.<br><br>Não há 50% fixo na Constituição, e a reserva não depende da banca.",
+   "fundamento": "CF, art. 37, VIII.",
+   "tam_enunciado": 36
+  },
+  "legenda": "QUESTÃO DO DIA 🧠 Tema certo em edital de prefeitura: reserva de vagas. Você acerta?\n\nResponda nos comentários (A, B, C, D ou E) antes de arrastar para o lado. O gabarito comentado está no segundo slide.\n\nQuestão inédita, feita no estilo da banca Objetiva (não é de prova oficial).\n\n📲 Quer 10 questões grátis? Mande QUERO no nosso direct que o link chega na hora (também está na bio).\n📌 Salve para revisar e mande para quem estuda com você.\n\n#questaodeconcurso #direitoconstitucional #cf88 #objetiva #concursopublico"
+ },
+ {
+  "id": "Q34",
+  "modelo": "questao",
+  "data": "2026-12-14",
+  "hora": "19:00",
+  "titulo": "Questão do dia: atalho para bloquear o Windows",
+  "materia": "Questão • Informática",
+  "tipo": "Questão do dia",
+  "fonte_fila": "Questão inédita do app Direto na Questão (estilo Fundatec) • Atalhos do Windows: Win+L bloqueia a sessão.",
+  "fonte_conferida_em": "2026-12-01",
+  "selo": "questao",
+  "regiao": "INFORMÁTICA",
+  "semana": "9",
+  "questao": {
+   "chip": "Informática • atalhos do Windows • estilo Fundatec",
+   "enunciado": "No Windows 10 e no Windows 11, o atalho de teclado que bloqueia rapidamente a sessão do usuário é:",
+   "alternativas": [
+    "Windows + D.",
+    "Windows + E.",
+    "Windows + L.",
+    "Windows + R.",
+    "Alt + F4."
+   ],
+   "correta": 2,
+   "tam_explicacao": 34,
+   "explicacao": "<b>Windows + L</b> bloqueia o computador (<i>Lock</i>) e volta para a tela de login.<br><br>Windows + D mostra a área de trabalho; Windows + E abre o Explorador de Arquivos; Windows + R abre o Executar; Alt + F4 fecha a janela ativa.",
+   "fundamento": "Atalhos do Windows: Win+L bloqueia a sessão."
+  },
+  "legenda": "QUESTÃO DO DIA 🧠 Um atalho que cai muito em prova de informática. Você acerta?\n\nResponda nos comentários (A, B, C, D ou E) antes de arrastar para o lado. O gabarito comentado está no segundo slide.\n\nQuestão inédita, feita no estilo da banca Fundatec (não é de prova oficial).\n\n📲 Quer 10 questões grátis? Mande QUERO no nosso direct que o link chega na hora (também está na bio).\n📌 Salve para revisar e mande para quem estuda com você.\n\n#questaodeconcurso #informatica #windows #fundatec #concursopublico"
+ },
+ {
+  "id": "Q35",
+  "modelo": "questao",
+  "data": "2026-12-15",
+  "hora": "08:00",
+  "titulo": "Questão do dia: responsabilidade civil do Estado",
+  "materia": "Questão • Dir. Administrativo",
+  "tipo": "Questão do dia",
+  "fonte_fila": "Questão inédita do app Direto na Questão (estilo FCC) • CF, art. 37, §6º.",
+  "fonte_conferida_em": "2026-12-01",
+  "selo": "questao",
+  "regiao": "DIR. ADMINISTRATIVO",
+  "semana": "9",
+  "questao": {
+   "chip": "Dir. Administrativo • responsabilidade do Estado • estilo FCC",
+   "enunciado": "Segundo a Constituição Federal (art. 37, §6º), se um agente público, nessa qualidade, causar dano a terceiro, a pessoa jurídica de direito público:",
+   "alternativas": [
+    "Responde somente se for provada culpa do Estado, sem direito de regresso.",
+    "Não responde, pois apenas o agente responde pessoalmente.",
+    "Responde só quando o agente agir com dolo, e nunca pode cobrar dele.",
+    "Responde pelos danos e tem direito de regresso contra o agente nos casos de dolo ou culpa.",
+    "Responde subsidiariamente, só depois de esgotado o patrimônio do agente."
+   ],
+   "correta": 3,
+   "tam_explicacao": 34,
+   "explicacao": "O art. 37, §6º, da CF estabelece que o Estado <b>responde pelos danos</b> que seus agentes, nessa qualidade, causarem a terceiros (responsabilidade objetiva), com <b>direito de regresso</b> contra o responsável nos casos de dolo ou culpa.",
+   "fundamento": "CF, art. 37, §6º.",
+   "tam_enunciado": 36
+  },
+  "legenda": "QUESTÃO DO DIA 🧠 Quem paga quando o servidor causa dano? Você acerta?\n\nResponda nos comentários (A, B, C, D ou E) antes de arrastar para o lado. O gabarito comentado está no segundo slide.\n\nQuestão inédita, feita no estilo da banca FCC (não é de prova oficial).\n\n📲 Quer 10 questões grátis? Mande QUERO no nosso direct que o link chega na hora (também está na bio).\n📌 Salve para revisar e mande para quem estuda com você.\n\n#questaodeconcurso #direitoadministrativo #cf88 #fcc #concursopublico"
+ },
+ {
+  "id": "Q36",
+  "modelo": "questao",
+  "data": "2026-12-15",
+  "hora": "12:15",
+  "titulo": "Questão do dia: divisão em partes proporcionais",
+  "materia": "Questão • Matemática",
+  "tipo": "Questão do dia",
+  "fonte_fila": "Questão inédita do app Direto na Questão (estilo Objetiva) • Divisão proporcional: valor total ÷ soma das partes.",
+  "fonte_conferida_em": "2026-12-01",
+  "selo": "questao",
+  "regiao": "MATEMÁTICA",
+  "semana": "9",
+  "questao": {
+   "chip": "Matemática • divisão proporcional • estilo Objetiva",
+   "enunciado": "Um prêmio de R$ 3.600,00 será repartido entre três pessoas, em partes diretamente proporcionais a 2, 3 e 4. A maior parte, em reais, é:",
+   "alternativas": [
+    "1.200,00.",
+    "1.400,00.",
+    "1.600,00.",
+    "1.800,00.",
+    "2.000,00."
+   ],
+   "correta": 2,
+   "tam_explicacao": 34,
+   "explicacao": "Soma das partes: 2 + 3 + 4 = 9. Cada parte vale 3.600 ÷ 9 = <b>R$ 400,00</b>.<br><br>As quantias são 800, 1.200 e 1.600. A maior é <b>R$ 1.600,00</b> (4 × 400).",
+   "fundamento": "Divisão proporcional: valor total ÷ soma das partes."
+  },
+  "legenda": "QUESTÃO DO DIA 🧠 Divisão proporcional é conta de cabeça. Você acerta?\n\nResponda nos comentários (A, B, C, D ou E) antes de arrastar para o lado. O gabarito comentado está no segundo slide.\n\nQuestão inédita, feita no estilo da banca Objetiva (não é de prova oficial).\n\n📲 Quer 10 questões grátis? Mande QUERO no nosso direct que o link chega na hora (também está na bio).\n📌 Salve para revisar e mande para quem estuda com você.\n\n#questaodeconcurso #matematica #proporcao #objetiva #concursopublico"
+ },
+ {
+  "id": "Q37",
+  "modelo": "questao",
+  "data": "2026-12-15",
+  "hora": "19:00",
+  "titulo": "Questão do dia: o conceito de imposto (CTN)",
+  "materia": "Questão • Dir. Tributário",
+  "tipo": "Questão do dia",
+  "fonte_fila": "Questão inédita do app Direto na Questão (estilo Legalle) • CTN, art. 16.",
+  "fonte_conferida_em": "2026-12-01",
+  "selo": "questao",
+  "regiao": "DIR. TRIBUTÁRIO",
+  "semana": "9",
+  "questao": {
+   "chip": "Dir. Tributário • imposto (CTN) • estilo Legalle",
+   "enunciado": "Segundo o art. 16 do Código Tributário Nacional, imposto é o tributo cuja obrigação tem por fato gerador:",
+   "alternativas": [
+    "Uma atividade estatal específica relativa ao contribuinte.",
+    "O exercício regular do poder de polícia.",
+    "A valorização de imóvel decorrente de obra pública.",
+    "Uma situação independente de qualquer atividade estatal específica, relativa ao contribuinte.",
+    "A utilização efetiva ou potencial de serviço público específico e divisível."
+   ],
+   "correta": 3,
+   "tam_explicacao": 34,
+   "explicacao": "O imposto tem fato gerador <b>desvinculado</b> de atividade estatal específica (art. 16 do CTN).<br><br>Poder de polícia e serviço público divisível são fatos geradores de <b>taxa</b>; valorização imobiliária por obra pública é da <b>contribuição de melhoria</b>.",
+   "fundamento": "CTN, art. 16."
+  },
+  "legenda": "QUESTÃO DO DIA 🧠 Imposto, taxa ou contribuição de melhoria? Você acerta?\n\nResponda nos comentários (A, B, C, D ou E) antes de arrastar para o lado. O gabarito comentado está no segundo slide.\n\nQuestão inédita, feita no estilo da banca Legalle (não é de prova oficial).\n\n📲 Quer 10 questões grátis? Mande QUERO no nosso direct que o link chega na hora (também está na bio).\n📌 Salve para revisar e mande para quem estuda com você.\n\n#questaodeconcurso #direitotributario #ctn #legalle #concursopublico"
  }
 ]
