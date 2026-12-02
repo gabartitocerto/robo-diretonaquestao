@@ -3115,6 +3115,32 @@
       "aprovado_por": "Admin (aprovado no chat)",
       "fonte_conferida_em": "2026-12-02",
       "fonte": "Página de venda diretonaquestao.com.br/prf/ (R$ 19,90, Stripe); questões conferidas com o CTB compilado do Planalto em 02/12/2026"
+    },
+    {
+      "id": "R04",
+      "semana": "6",
+      "materia": "Serviço • Recurso de gabarito",
+      "tipo": "Recurso",
+      "data": "2026-12-02",
+      "hora": "13:30",
+      "titulo": "Alvorada: recurso de gabarito até 03/12 — mande RECURSO no direct",
+      "slides": [
+        "https://diretonaquestao.com.br/ig/r04/slide-1.jpg",
+        "https://diretonaquestao.com.br/ig/r04/slide-2.jpg",
+        "https://diretonaquestao.com.br/ig/r04/slide-3.jpg",
+        "https://diretonaquestao.com.br/ig/r04/slide-4.jpg"
+      ],
+      "story": "https://diretonaquestao.com.br/ig/r04/story.jpg",
+      "legenda_texto": "FEZ A PROVA DA PREFEITURA DE ALVORADA? O PRAZO DE RECURSO ACABA QUINTA (03/12) ⏰\n\nO gabarito preliminar da Legalle saiu, e os recursos vão de 1º a 03/12/2026, para o Concurso Público 01/2026 e o Processo Seletivo 01/2026.\n\nFicou em dúvida em alguma questão? Nós analisamos para você:\n1️⃣ Mande RECURSO no nosso direct com o cargo, o número da questão e a letra que você marcou\n2️⃣ Conferimos com o edital e a lei oficial e dizemos com sinceridade se tem argumento. A análise é GRÁTIS\n3️⃣ Se tiver argumento de verdade, escrevemos o recurso pronto. Se não tiver, avisamos e você não paga nada\n4️⃣ Você mesmo envia na Área do Candidato da Legalle (opção Recursos). Nunca pedimos sua senha\n\n⚖️ Quem decide é a banca. Ninguém pode garantir anulação: desconfie de quem promete.\n\n📲 Mande RECURSO no direct ou chame no WhatsApp (51) 99247-2679.\n\nMarque aqui quem fez a prova com você 👇\n\nServiço do Direto na Questão, sem vínculo com a Prefeitura de Alvorada ou com o Instituto Legalle.\n\n#concursoalvorada #prefeituradealvorada #legalle #recurso #gabarito #gcmalvorada #concursosrs #concursopublico",
+      "status": "aprovado",
+      "aprovado": true,
+      "aprovado_em": "2026-12-02T13:20:00-03:00",
+      "aprovado_por": "Admin (aprovado no chat)",
+      "publicado_em": null,
+      "media_id": null,
+      "fonte_conferida_em": "2026-12-02",
+      "fonte": "Gabaritos preliminares de 30/11/2026 (Instituto Legalle): recursos de 1º a 03/12/2026, Concurso 01/2026 e Processo Seletivo 01/2026",
+      "expira_em": "2026-12-03 17:00"
     }
   ]
 }
