@@ -3089,6 +3089,32 @@
       "media_id": null,
       "fonte_conferida_em": "2026-12-01",
       "fonte": "Questão inédita do app Direto na Questão (estilo Legalle) • CTN, art. 16."
+    },
+    {
+      "id": "M01",
+      "semana": "6",
+      "materia": "Material • PRF Legislação de Trânsito",
+      "tipo": "Material",
+      "data": "2026-12-02",
+      "hora": "16:00",
+      "titulo": "PRF: 100 questões inéditas de Legislação de Trânsito (PDF) — comente PRF",
+      "slides": [
+        "posts/M01/slide-1.jpg",
+        "posts/M01/slide-2.jpg",
+        "posts/M01/slide-3.jpg",
+        "posts/M01/slide-4.jpg",
+        "posts/M01/slide-5.jpg",
+        "posts/M01/slide-6.jpg"
+      ],
+      "story": "posts/M01/story.jpg",
+      "legenda": "posts/M01/legenda.txt",
+      "legenda_texto": "PRF 2027: 100 QUESTÕES INÉDITAS DE LEGISLAÇÃO DE TRÂNSITO 🚓\n\nLegislação de Trânsito é a matéria que mais pesa na prova da PRF, e na Cebraspe um item errado anula um certo. Por isso montamos um material só de itens Certo/Errado, no estilo da banca:\n\n✅ 100 questões inéditas, em 8 blocos na ordem do CTB\n✅ Todas comentadas, com o trecho da lei que resolve a questão\n✅ As pegadinhas que a banca mais usa\n✅ Folha de respostas, gabarito rápido e tabela de desempenho\n✅ Conferido com o texto atual do CTB\n\n📘 PDF por R$ 19,90, Pix ou cartão, download na hora, sem criar conta.\n\n🎁 Quer testar antes? Comente PRF aqui embaixo que mandamos 10 questões grátis + o link no seu direct 📩\nOu acesse: diretonaquestao.com.br/prf\n\nE aí, a questão do slide 2 é CERTA ou ERRADA? Responda nos comentários 👇\n\nMaterial independente, sem vínculo com a PRF ou com a Cebraspe.\n\n#prf #concursoprf #policiarodoviariafederal #legislacaodetransito #ctb #cebraspe #concursopublico #concurseiros",
+      "status": "aprovado",
+      "aprovado": true,
+      "aprovado_em": "2026-12-02T01:15:00-03:00",
+      "aprovado_por": "Admin (aprovado no chat)",
+      "fonte_conferida_em": "2026-12-02",
+      "fonte": "Página de venda diretonaquestao.com.br/prf/ (R$ 19,90, Stripe); questões conferidas com o CTB compilado do Planalto em 02/12/2026"
     }
   ]
 }
