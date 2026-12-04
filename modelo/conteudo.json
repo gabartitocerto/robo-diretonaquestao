@@ -1674,8 +1674,8 @@
  {
   "id": "Q11",
   "modelo": "questao",
-  "data": "2026-12-05",
-  "hora": "19:00",
+  "data": "2026-12-16",
+  "hora": "08:00",
   "titulo": "Questão do dia: haver no sentido de existir",
   "materia": "Questão • Português",
   "tipo": "Questão do dia",
@@ -3070,5 +3070,213 @@
    "fundamento": "CTN, art. 16."
   },
   "legenda": "QUESTÃO DO DIA 🧠 Imposto, taxa ou contribuição de melhoria? Você acerta?\n\nResponda nos comentários (A, B, C, D ou E) antes de arrastar para o lado. O gabarito comentado está no segundo slide.\n\nQuestão inédita, feita no estilo da banca Legalle (não é de prova oficial).\n\n📲 Quer 10 questões grátis? Mande QUERO no nosso direct que o link chega na hora (também está na bio).\n📌 Salve para revisar e mande para quem estuda com você.\n\n#questaodeconcurso #direitotributario #ctn #legalle #concursopublico"
+ },
+ {
+  "modelo": "noticia",
+  "materia": "Notícia • RS",
+  "regiao": "RS",
+  "orgao": "PREFEITURA DE TRÊS ARROIOS",
+  "local": "Três Arroios • RS",
+  "fonte_fila": "Edital de Abertura do Concurso Público nº 01/2026 da Prefeitura de Três Arroios • Fundatec",
+  "fonte_conferida_em": "2026-12-04",
+  "cargo": "Professor, Motorista e Profissional de Apoio",
+  "tam_cargo": 60,
+  "rotulo_salario": "Vencimentos",
+  "salario": "R$ 1.455,52 a R$ 6.146,70",
+  "tam_salario": 52,
+  "faixa": "FUNDAMENTAL, MÉDIO, TÉCNICO E SUPERIOR • 88 VAGAS",
+  "tam_faixa": 30,
+  "banca": "Fundatec",
+  "fonte": "Edital de Abertura nº 01/2026 (fundatec.org.br)",
+  "semana": "9",
+  "id": "N53",
+  "data": "2026-12-05",
+  "hora": "19:00",
+  "expira_em": "2026-12-30 17:00",
+  "titulo": "Três Arroios: 88 vagas, 31 de nível fundamental",
+  "tipo": "Inscrições abertas",
+  "selo": "abertas",
+  "linhas": [
+   [
+    "cal",
+    "Inscrições",
+    "até 30/12/2026, às 17h"
+   ],
+   [
+    "taxa",
+    "Taxa de inscrição",
+    "R$ 80 • R$ 100 • R$ 120 • R$ 150"
+   ],
+   [
+    "prova",
+    "Prova objetiva (data provável)",
+    "31/01/2027"
+   ]
+  ],
+  "legenda": "INSCRIÇÕES ABERTAS: a Prefeitura de Três Arroios/RS abriu concurso com 88 vagas imediatas e cadastro reserva em 37 cargos.\n\nOnde estão as vagas:\n🏫 Professor Pedagogo: 12 (20h) • R$ 3.073,35 e 8 (40h) • R$ 6.146,70\n🚛 Motorista: 10 (fundamental incompleto + CNH D) • R$ 3.116,61\n🧑‍💼 Profissional de Apoio (médio): 10 (20h) • R$ 1.455,52 e 6 (40h) • R$ 3.116,61\n🌱 Operário: 8 • R$ 2.114,34\n🧹 Servente: 7 • R$ 1.863,18\n🚜 Operador de Máquina: 5 (CNH C) • R$ 3.555,82\n\n💰 Vencimentos de R$ 1.455,52 a R$ 6.146,70\n🗓️ Inscrições: de 02/12 a 30/12/2026, até as 17h, no site da Fundatec\n💳 Taxas: R$ 80 (fundamental incompleto), R$ 100 (médio), R$ 120 (técnico) e R$ 150 (superior)\n📝 Prova objetiva: data provável em 31/01/2027\n\n📰 Fonte: Edital de Abertura nº 01/2026 da Prefeitura de Três Arroios, organizado pela Fundatec (fundatec.org.br). Leia o edital antes de se inscrever.\n\n📌 Mande para quem procura concurso de nível fundamental ou médio no RS.\n📲 Quer 10 questões grátis? Mande QUERO no nosso direct que o link chega na hora (também está na bio).\n\n#tresarroios #concursosrs #fundatec #concursoprefeitura #concursopublico #inscricoesabertas"
+ },
+ {
+  "modelo": "noticia",
+  "materia": "Notícia • RS",
+  "regiao": "RS",
+  "orgao": "PREFEITURA DE TRÊS ARROIOS",
+  "local": "Três Arroios • RS",
+  "fonte_fila": "Edital de Abertura do Concurso Público nº 01/2026 da Prefeitura de Três Arroios • Fundatec",
+  "fonte_conferida_em": "2026-12-04",
+  "cargo": "Professor, Motorista e Profissional de Apoio",
+  "tam_cargo": 60,
+  "rotulo_salario": "Vencimentos",
+  "salario": "R$ 1.455,52 a R$ 6.146,70",
+  "tam_salario": 52,
+  "faixa": "FUNDAMENTAL, MÉDIO, TÉCNICO E SUPERIOR • 88 VAGAS",
+  "tam_faixa": 30,
+  "banca": "Fundatec",
+  "fonte": "Edital de Abertura nº 01/2026 (fundatec.org.br)",
+  "semana": "9",
+  "id": "N54",
+  "data": "2026-12-28",
+  "hora": "12:15",
+  "expira_em": "2026-12-30 17:00",
+  "titulo": "Três Arroios: inscrições terminam na quarta (30/12)",
+  "tipo": "Últimos dias",
+  "selo": "ultimos",
+  "linhas": [
+   [
+    "cal",
+    "Inscrições",
+    "até quarta, 30/12, às 17h"
+   ],
+   [
+    "taxa",
+    "Taxa de inscrição",
+    "R$ 80 • R$ 100 • R$ 120 • R$ 150"
+   ],
+   [
+    "prova",
+    "Prova objetiva (data provável)",
+    "31/01/2027"
+   ]
+  ],
+  "legenda": "ÚLTIMOS DIAS: as inscrições do concurso da Prefeitura de Três Arroios/RS terminam nesta quarta-feira, 30/12, às 17h.\n\n🏫 Professor Pedagogo: 12 (20h) e 8 (40h)\n🚛 Motorista: 10 vagas (CNH D) • R$ 3.116,61\n🧑‍💼 Profissional de Apoio (médio): 16 vagas\n🌱 Operário: 8 vagas • R$ 2.114,34\n🧹 Servente: 7 vagas • R$ 1.863,18\n🎓 E mais vagas de nível técnico e superior\n\n💰 Vencimentos de R$ 1.455,52 a R$ 6.146,70\n💳 Taxas: R$ 80 (fundamental incompleto), R$ 100 (médio), R$ 120 (técnico) e R$ 150 (superior)\n📝 Prova objetiva: data provável em 31/01/2027\n\nInscrição pelo site da Fundatec.\n\n📰 Fonte: Edital de Abertura nº 01/2026 da Prefeitura de Três Arroios, organizado pela Fundatec (fundatec.org.br). Leia o edital antes de se inscrever.\n\n📌 Mande para quem é da região e ainda não se inscreveu.\n📲 Quer 10 questões grátis? Mande QUERO no nosso direct que o link chega na hora (também está na bio).\n\n#tresarroios #concursosrs #fundatec #concursoprefeitura #concursopublico #ultimosdias"
+ },
+ {
+  "id": "Q38",
+  "modelo": "questao",
+  "data": "2026-12-16",
+  "hora": "19:00",
+  "titulo": "Questão do dia: referência absoluta no Excel",
+  "materia": "Questão • Informática",
+  "tipo": "Questão do dia",
+  "fonte_fila": "Questão inédita do app Direto na Questão (estilo Fundatec) • Funcionamento de referências relativas e absolutas no Excel.",
+  "fonte_conferida_em": "2026-12-04",
+  "selo": "questao",
+  "regiao": "INFORMÁTICA",
+  "semana": "9",
+  "questao": {
+   "chip": "Informática • Excel • referência absoluta • estilo Fundatec",
+   "enunciado": "No Microsoft Excel, a fórmula =A1*$B$1 foi digitada na célula C1 e, em seguida, copiada para a célula C2. A fórmula que passa a constar em C2 é:",
+   "alternativas": [
+    "=A1*$B$1",
+    "=A2*B2",
+    "=$A$2*B2",
+    "=A2*$B$1",
+    "=A1*B$2"
+   ],
+   "correta": 3,
+   "tam_explicacao": 34,
+   "explicacao": "O <b>$</b> trava a referência. Em <b>$B$1</b>, coluna e linha ficam fixas; já <b>A1</b> é relativa e, ao descer uma linha, vira <b>A2</b>.<br><br>Resultado em C2: <b>=A2*$B$1</b>.",
+   "fundamento": "Funcionamento de referências relativas e absolutas no Excel."
+  },
+  "legenda": "QUESTÃO DO DIA 🧠 Você sabe o que o cifrão faz na fórmula do Excel?\n\nResponda nos comentários (A, B, C, D ou E) antes de arrastar para o lado. O gabarito comentado está no segundo slide.\n\nQuestão inédita, feita no estilo da banca Fundatec (não é de prova oficial).\n\n📲 Quer 10 questões grátis? Mande QUERO no nosso direct que o link chega na hora (também está na bio).\n📌 Salve para revisar e mande para quem estuda com você.\n\n#questaodeconcurso #informatica #excel #fundatec #concursopublico"
+ },
+ {
+  "id": "Q39",
+  "modelo": "questao",
+  "data": "2026-12-17",
+  "hora": "08:00",
+  "titulo": "Questão do dia: presunção de inocência",
+  "materia": "Questão • Dir. Constitucional",
+  "tipo": "Questão do dia",
+  "fonte_fila": "Questão inédita do app Direto na Questão (estilo Cebraspe) • CF/1988, art. 5º, LVII.",
+  "fonte_conferida_em": "2026-12-04",
+  "selo": "questao",
+  "regiao": "DIR. CONSTITUCIONAL",
+  "semana": "9",
+  "questao": {
+   "chip": "Dir. Constitucional • art. 5º • estilo Cebraspe",
+   "enunciado": "Nos termos do art. 5º, inciso LVII, da Constituição Federal de 1988, ninguém será considerado culpado até:",
+   "alternativas": [
+    "O recebimento da denúncia pelo juiz.",
+    "O trânsito em julgado de sentença penal condenatória.",
+    "A prisão em flagrante delito.",
+    "A condenação em primeira instância.",
+    "O julgamento do recurso de apelação."
+   ],
+   "correta": 1,
+   "tam_explicacao": 34,
+   "explicacao": "É o princípio da <b>presunção de inocência</b>: ninguém é considerado culpado antes do <b>trânsito em julgado de sentença penal condenatória</b> (CF, art. 5º, LVII).<br><br>Denúncia, flagrante, condenação em 1ª instância ou apelação não encerram o processo.",
+   "fundamento": "CF/1988, art. 5º, LVII."
+  },
+  "legenda": "QUESTÃO DO DIA 🧠 Quando alguém deixa de ser inocente para a Constituição?\n\nResponda nos comentários (A, B, C, D ou E) antes de arrastar para o lado. O gabarito comentado está no segundo slide.\n\nQuestão inédita, feita no estilo da banca Cebraspe (não é de prova oficial).\n\n📲 Quer 10 questões grátis? Mande QUERO no nosso direct que o link chega na hora (também está na bio).\n📌 Salve para revisar e mande para quem estuda com você.\n\n#questaodeconcurso #direitoconstitucional #cf88 #cebraspe #concursopublico"
+ },
+ {
+  "id": "Q40",
+  "modelo": "questao",
+  "data": "2026-12-17",
+  "hora": "12:15",
+  "titulo": "Questão do dia: emprego da vírgula",
+  "materia": "Questão • Português",
+  "tipo": "Questão do dia",
+  "fonte_fila": "Questão inédita do app Direto na Questão (estilo Objetiva) • Gramática normativa: emprego da vírgula.",
+  "fonte_conferida_em": "2026-12-04",
+  "selo": "questao",
+  "regiao": "PORTUGUÊS",
+  "semana": "9",
+  "questao": {
+   "chip": "Português • pontuação • vírgula • estilo Objetiva",
+   "enunciado": "Assinale a alternativa em que a vírgula está empregada de acordo com a norma-padrão.",
+   "alternativas": [
+    "O prefeito, anunciou a abertura do concurso.",
+    "Maria comprou, pão, leite e queijo.",
+    "Estudei muito mas, não passei.",
+    "Ele disse, que viria à reunião.",
+    "Os candidatos, que estudaram bastante, foram aprovados."
+   ],
+   "correta": 4,
+   "tam_explicacao": 34,
+   "explicacao": "A oração adjetiva <b>explicativa</b> (\"que estudaram bastante\") deve vir entre vírgulas.<br><br>Erros: A separa sujeito e verbo; B separa verbo e objeto; C coloca a vírgula depois de \"mas\" (o certo é antes); D separa verbo e oração objetiva.",
+   "fundamento": "Gramática normativa: emprego da vírgula."
+  },
+  "legenda": "QUESTÃO DO DIA 🧠 Qual destas frases tem a vírgula certa?\n\nResponda nos comentários (A, B, C, D ou E) antes de arrastar para o lado. O gabarito comentado está no segundo slide.\n\nQuestão inédita, feita no estilo da banca Objetiva (não é de prova oficial).\n\n📲 Quer 10 questões grátis? Mande QUERO no nosso direct que o link chega na hora (também está na bio).\n📌 Salve para revisar e mande para quem estuda com você.\n\n#questaodeconcurso #portugues #virgula #objetiva #concursopublico"
+ },
+ {
+  "id": "Q41",
+  "modelo": "questao",
+  "data": "2026-12-17",
+  "hora": "19:00",
+  "titulo": "Questão do dia: princípios do art. 37",
+  "materia": "Questão • Dir. Constitucional",
+  "tipo": "Questão do dia",
+  "fonte_fila": "Questão inédita do app Direto na Questão (estilo FCC) • CF/1988, art. 37, caput.",
+  "fonte_conferida_em": "2026-12-04",
+  "selo": "questao",
+  "regiao": "DIR. CONSTITUCIONAL",
+  "semana": "9",
+  "questao": {
+   "chip": "Dir. Constitucional • art. 37 • estilo FCC",
+   "enunciado": "Não consta expressamente, entre os princípios da administração pública enumerados no caput do art. 37 da Constituição Federal de 1988, o princípio da:",
+   "alternativas": [
+    "Legalidade.",
+    "Impessoalidade.",
+    "Razoabilidade.",
+    "Publicidade.",
+    "Eficiência."
+   ],
+   "correta": 2,
+   "tam_explicacao": 34,
+   "explicacao": "O caput do art. 37 traz cinco princípios expressos: <b>legalidade, impessoalidade, moralidade, publicidade e eficiência</b> (LIMPE).<br><br>A <b>razoabilidade</b> é princípio implícito, não escrito no caput.",
+   "fundamento": "CF/1988, art. 37, caput."
+  },
+  "legenda": "QUESTÃO DO DIA 🧠 Qual destes princípios NÃO está escrito no caput do art. 37?\n\nResponda nos comentários (A, B, C, D ou E) antes de arrastar para o lado. O gabarito comentado está no segundo slide.\n\nQuestão inédita, feita no estilo da banca FCC (não é de prova oficial).\n\n📲 Quer 10 questões grátis? Mande QUERO no nosso direct que o link chega na hora (também está na bio).\n📌 Salve para revisar e mande para quem estuda com você.\n\n#questaodeconcurso #direitoconstitucional #direitoadministrativo #fcc #concursopublico"
  }
 ]
