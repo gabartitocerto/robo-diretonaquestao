@@ -5,7 +5,7 @@
   "auto_post_ativo": true,
   "exigir_aprovacao_admin": true,
   "horario_padrao": "12:15",
-  "horario_info": "Nuvem (GitHub Actions): o robô confere a fila a cada 15 minutos, das 6h às 23h59, e publica 1 post por vez no horário marcado em cada post (padrão: 12:15 e 19:00). Notícias saem como Reels com trilha e também no story; questões saem como carrossel e story. Só publica posts com aprovado: true, cuja data/hora já chegou e que não estejam vencidos (expira_em). Intervalo mínimo entre publicações: intervalo_minimo_min.",
+  "horario_info": "Nuvem (GitHub Actions): o robô confere a fila a cada 15 minutos, das 6h às 23h59, e publica 1 post por vez no horário marcado em cada post (padrão: 12:15 e 19:00, 2 por dia desde 06/12/2026). Notícias saem como Reels com trilha e também no story; questões saem como carrossel e story. Só publica posts com aprovado: true, cuja data/hora já chegou e que não estejam vencidos (expira_em). Intervalo mínimo entre publicações: intervalo_minimo_min.",
   "intervalo_minimo_min": 120,
   "estrategia": "Ver ESTRATEGIA.md. Notícia no almoço (12:15) e à noite (19:00); sábado, agenda da semana às 11:00; questão do dia 2 a 3 vezes por semana.",
   "posts": [
@@ -1479,7 +1479,7 @@
       "semana": "6",
       "materia": "Questão • Raciocínio Lógico",
       "tipo": "Questão do dia",
-      "data": "2026-12-13",
+      "data": "2026-12-20",
       "hora": "19:00",
       "titulo": "Questão do dia: negação do \"todos\"",
       "slides": [
@@ -1677,8 +1677,8 @@
       "semana": "7",
       "materia": "Questão • Direito Constitucional",
       "tipo": "Questão do dia",
-      "data": "2026-12-08",
-      "hora": "19:00",
+      "data": "2026-12-12",
+      "hora": "12:15",
       "titulo": "Questão do dia: direitos sociais do art. 6º",
       "slides": [
         "posts/Q07/slide-1.jpg",
@@ -1701,7 +1701,7 @@
       "semana": "7",
       "materia": "Questão • Matemática",
       "tipo": "Questão do dia",
-      "data": "2026-12-10",
+      "data": "2026-12-16",
       "hora": "19:00",
       "titulo": "Questão do dia: aumento e desconto de 10%",
       "slides": [
@@ -2073,8 +2073,8 @@
       "semana": "6",
       "materia": "Questão • Português",
       "tipo": "Questão do dia",
-      "data": "2026-12-16",
-      "hora": "08:00",
+      "data": "2026-12-24",
+      "hora": "12:15",
       "titulo": "Questão do dia: haver no sentido de existir",
       "slides": [
         "posts/Q11/slide-1.jpg",
@@ -2098,7 +2098,7 @@
       "materia": "Notícia • Nacional e RS",
       "tipo": "Previsto",
       "data": "2026-12-06",
-      "hora": "09:00",
+      "hora": "12:15",
       "titulo": "Os concursos mais esperados: o que já é oficial",
       "slides": [
         "posts/N50/slide-1.jpg"
@@ -2122,7 +2122,7 @@
       "semana": "6",
       "materia": "Questão • Direito Constitucional",
       "tipo": "Questão do dia",
-      "data": "2026-12-06",
+      "data": "2026-12-08",
       "hora": "12:15",
       "titulo": "Questão do dia: validade do concurso (art. 37)",
       "slides": [
@@ -2170,8 +2170,8 @@
       "semana": "6",
       "materia": "Questão • Direito Administrativo",
       "tipo": "Questão do dia",
-      "data": "2026-12-08",
-      "hora": "08:00",
+      "data": "2026-12-10",
+      "hora": "12:15",
       "titulo": "Questão do dia: atributos do ato administrativo",
       "slides": [
         "posts/Q14/slide-1.jpg",
@@ -2218,8 +2218,8 @@
       "semana": "6",
       "materia": "Questão • Português",
       "tipo": "Questão do dia",
-      "data": "2026-12-08",
-      "hora": "12:15",
+      "data": "2026-12-10",
+      "hora": "19:00",
       "titulo": "Questão do dia: regência verbal",
       "slides": [
         "posts/Q16/slide-1.jpg",
@@ -2266,8 +2266,8 @@
       "semana": "6",
       "materia": "Questão • Matemática",
       "tipo": "Questão do dia",
-      "data": "2026-12-09",
-      "hora": "08:00",
+      "data": "2026-12-12",
+      "hora": "19:00",
       "titulo": "Questão do dia: regra de três composta",
       "slides": [
         "posts/Q18/slide-1.jpg",
@@ -2290,8 +2290,8 @@
       "semana": "6",
       "materia": "Questão • Direito Administrativo",
       "tipo": "Questão do dia",
-      "data": "2026-12-09",
-      "hora": "12:15",
+      "data": "2026-12-13",
+      "hora": "19:00",
       "titulo": "Questão do dia: prazo para tomar posse",
       "slides": [
         "posts/Q19/slide-1.jpg",
@@ -2338,7 +2338,7 @@
       "semana": "6",
       "materia": "Questão • Informática",
       "tipo": "Questão do dia",
-      "data": "2026-12-09",
+      "data": "2026-12-14",
       "hora": "19:00",
       "titulo": "Questão do dia: golpe do e-mail falso",
       "slides": [
@@ -2386,8 +2386,8 @@
       "semana": "6",
       "materia": "Questão • Português",
       "tipo": "Questão do dia",
-      "data": "2026-12-10",
-      "hora": "08:00",
+      "data": "2026-12-15",
+      "hora": "12:15",
       "titulo": "Questão do dia: a fim de ou afim?",
       "slides": [
         "posts/Q23/slide-1.jpg",
@@ -2410,8 +2410,8 @@
       "semana": "7",
       "materia": "Questão • Direito Administrativo",
       "tipo": "Questão do dia",
-      "data": "2026-12-07",
-      "hora": "08:00",
+      "data": "2026-12-09",
+      "hora": "12:15",
       "titulo": "Questão do dia: modalidades de licitação",
       "slides": [
         "posts/Q24/slide-1.jpg",
@@ -2733,8 +2733,8 @@
       "semana": "8",
       "materia": "Questão • Português",
       "tipo": "Questão do dia",
-      "data": "2026-12-10",
-      "hora": "12:15",
+      "data": "2026-12-15",
+      "hora": "19:00",
       "titulo": "Questão do dia: a concordância verbal (verbos fazer e apassivadora)",
       "slides": [
         "posts/Q25/slide-1.jpg",
@@ -2757,8 +2757,8 @@
       "semana": "8",
       "materia": "Questão • Direito Constitucional",
       "tipo": "Questão do dia",
-      "data": "2026-12-11",
-      "hora": "08:00",
+      "data": "2026-12-17",
+      "hora": "12:15",
       "titulo": "Questão do dia: inviolabilidade do domicílio (art. 5º, XI)",
       "slides": [
         "posts/Q26/slide-1.jpg",
@@ -2781,8 +2781,8 @@
       "semana": "8",
       "materia": "Questão • Raciocínio Lógico",
       "tipo": "Questão do dia",
-      "data": "2026-12-12",
-      "hora": "08:00",
+      "data": "2026-12-18",
+      "hora": "12:15",
       "titulo": "Questão do dia: média aritmética",
       "slides": [
         "posts/Q27/slide-1.jpg",
@@ -2805,8 +2805,8 @@
       "semana": "8",
       "materia": "Questão • Informática",
       "tipo": "Questão do dia",
-      "data": "2026-12-11",
-      "hora": "12:15",
+      "data": "2026-12-17",
+      "hora": "19:00",
       "titulo": "Questão do dia: função MÉDIA no Excel",
       "slides": [
         "posts/Q28/slide-1.jpg",
@@ -2829,8 +2829,8 @@
       "semana": "8",
       "materia": "Questão • Direito Administrativo",
       "tipo": "Questão do dia",
-      "data": "2026-12-12",
-      "hora": "11:00",
+      "data": "2026-12-18",
+      "hora": "19:00",
       "titulo": "Questão do dia: estabilidade do servidor (art. 41)",
       "slides": [
         "posts/Q29/slide-1.jpg",
@@ -2853,8 +2853,8 @@
       "semana": "8",
       "materia": "Questão • Matemática",
       "tipo": "Questão do dia",
-      "data": "2026-12-12",
-      "hora": "19:00",
+      "data": "2026-12-19",
+      "hora": "12:15",
       "titulo": "Questão do dia: juros simples",
       "slides": [
         "posts/Q30/slide-1.jpg",
@@ -2927,8 +2927,8 @@
       "semana": "9",
       "materia": "Questão • Português",
       "tipo": "Questão do dia",
-      "data": "2026-12-13",
-      "hora": "09:00",
+      "data": "2026-12-20",
+      "hora": "12:15",
       "titulo": "Questão do dia: meio ou meia?",
       "slides": [
         "posts/Q31/slide-1.jpg",
@@ -2951,8 +2951,8 @@
       "semana": "9",
       "materia": "Questão • Raciocínio Lógico",
       "tipo": "Questão do dia",
-      "data": "2026-12-14",
-      "hora": "08:00",
+      "data": "2026-12-21",
+      "hora": "12:15",
       "titulo": "Questão do dia: conjuntos e inglês/espanhol",
       "slides": [
         "posts/Q32/slide-1.jpg",
@@ -2975,8 +2975,8 @@
       "semana": "9",
       "materia": "Questão • Dir. Constitucional",
       "tipo": "Questão do dia",
-      "data": "2026-12-14",
-      "hora": "12:15",
+      "data": "2026-12-21",
+      "hora": "19:00",
       "titulo": "Questão do dia: pessoas com deficiência nos cargos públicos",
       "slides": [
         "posts/Q33/slide-1.jpg",
@@ -2999,8 +2999,8 @@
       "semana": "9",
       "materia": "Questão • Informática",
       "tipo": "Questão do dia",
-      "data": "2026-12-14",
-      "hora": "19:00",
+      "data": "2026-12-22",
+      "hora": "12:15",
       "titulo": "Questão do dia: atalho para bloquear o Windows",
       "slides": [
         "posts/Q34/slide-1.jpg",
@@ -3023,8 +3023,8 @@
       "semana": "9",
       "materia": "Questão • Dir. Administrativo",
       "tipo": "Questão do dia",
-      "data": "2026-12-15",
-      "hora": "08:00",
+      "data": "2026-12-22",
+      "hora": "19:00",
       "titulo": "Questão do dia: responsabilidade civil do Estado",
       "slides": [
         "posts/Q35/slide-1.jpg",
@@ -3047,7 +3047,7 @@
       "semana": "9",
       "materia": "Questão • Matemática",
       "tipo": "Questão do dia",
-      "data": "2026-12-15",
+      "data": "2026-12-23",
       "hora": "12:15",
       "titulo": "Questão do dia: divisão em partes proporcionais",
       "slides": [
@@ -3071,7 +3071,7 @@
       "semana": "9",
       "materia": "Questão • Dir. Tributário",
       "tipo": "Questão do dia",
-      "data": "2026-12-15",
+      "data": "2026-12-23",
       "hora": "19:00",
       "titulo": "Questão do dia: o conceito de imposto (CTN)",
       "slides": [
@@ -3174,8 +3174,8 @@
       "semana": "7",
       "materia": "Desafio PRF • Trânsito",
       "tipo": "PRF",
-      "data": "2026-12-06",
-      "hora": "16:00",
+      "data": "2026-12-08",
+      "hora": "19:00",
       "titulo": "Desafio PRF #1: recusar o bafômetro dá só multa?",
       "slides": [
         "https://diretonaquestao.com.br/ig/f02/slide-1.jpg",
@@ -3197,8 +3197,8 @@
       "semana": "7",
       "materia": "Desafio PRF Adm • Ética",
       "tipo": "PRF",
-      "data": "2026-12-07",
-      "hora": "16:00",
+      "data": "2026-12-09",
+      "hora": "19:00",
       "titulo": "Desafio PRF #2: qual pena a Comissão de Ética aplica?",
       "slides": [
         "https://diretonaquestao.com.br/ig/f03/slide-1.jpg",
@@ -3220,8 +3220,8 @@
       "semana": "7",
       "materia": "Desafio PRF Adm • Lei 8.112",
       "tipo": "PRF",
-      "data": "2026-12-08",
-      "hora": "16:00",
+      "data": "2026-12-11",
+      "hora": "12:15",
       "titulo": "Desafio PRF #3: prazo para entrar em exercício",
       "slides": [
         "https://diretonaquestao.com.br/ig/f04/slide-1.jpg",
@@ -3243,8 +3243,8 @@
       "semana": "7",
       "materia": "Desafio PRF • Trânsito",
       "tipo": "PRF",
-      "data": "2026-12-09",
-      "hora": "16:00",
+      "data": "2026-12-14",
+      "hora": "12:15",
       "titulo": "Desafio PRF #4: ônibus a 100 km/h em pista dupla",
       "slides": [
         "https://diretonaquestao.com.br/ig/f05/slide-1.jpg",
@@ -3316,7 +3316,7 @@
       "semana": "9",
       "materia": "Questão • Informática",
       "tipo": "Questão do dia",
-      "data": "2026-12-16",
+      "data": "2026-12-24",
       "hora": "19:00",
       "titulo": "Questão do dia: referência absoluta no Excel",
       "slides": [
@@ -3340,8 +3340,8 @@
       "semana": "9",
       "materia": "Questão • Dir. Constitucional",
       "tipo": "Questão do dia",
-      "data": "2026-12-17",
-      "hora": "08:00",
+      "data": "2026-12-25",
+      "hora": "12:15",
       "titulo": "Questão do dia: presunção de inocência",
       "slides": [
         "posts/Q39/slide-1.jpg",
@@ -3364,8 +3364,8 @@
       "semana": "9",
       "materia": "Questão • Português",
       "tipo": "Questão do dia",
-      "data": "2026-12-17",
-      "hora": "12:15",
+      "data": "2026-12-25",
+      "hora": "19:00",
       "titulo": "Questão do dia: emprego da vírgula",
       "slides": [
         "posts/Q40/slide-1.jpg",
@@ -3388,8 +3388,8 @@
       "semana": "9",
       "materia": "Questão • Dir. Constitucional",
       "tipo": "Questão do dia",
-      "data": "2026-12-17",
-      "hora": "19:00",
+      "data": "2026-12-26",
+      "hora": "12:15",
       "titulo": "Questão do dia: princípios do art. 37",
       "slides": [
         "posts/Q41/slide-1.jpg",
@@ -3406,6 +3406,31 @@
       "media_id": null,
       "fonte_conferida_em": "2026-12-04",
       "fonte": "Questão inédita do app Direto na Questão (estilo FCC) • CF/1988, art. 37, caput."
+    },
+    {
+      "id": "L01",
+      "semana": "7",
+      "materia": "Lançamento • Materiais em PDF",
+      "tipo": "PDF",
+      "data": "2026-12-06",
+      "hora": "16:00",
+      "titulo": "Lançamento: kits e simulados PM-SP e Polícia Penal",
+      "slides": [
+        "https://diretonaquestao.com.br/ig/l01/slide-1.jpg",
+        "https://diretonaquestao.com.br/ig/l01/slide-2.jpg",
+        "https://diretonaquestao.com.br/ig/l01/slide-3.jpg",
+        "https://diretonaquestao.com.br/ig/l01/slide-4.jpg"
+      ],
+      "story": "https://diretonaquestao.com.br/ig/l01/story.jpg",
+      "legenda_texto": "NOVO: KITS E SIMULADOS PARA PM-SP E POLÍCIA PENAL 🚓\n\nMateriais em PDF no padrão da banca, com gabarito comentado de todas as alternativas:\n\n👮 PM-SP (Soldado) • padrão Vunesp\n• Kit Aprovação: R$ 79,90 (Raio-X da prova, plano de 8 semanas, 5 resumos, guia da redação e 3 simulados)\n• Simulados: R$ 29,90 (3 provas de 60 questões)\n\n🔒 Polícia Penal PE • padrão Cebraspe\n• Kit Aprovação: R$ 89,90\n• Simulados: R$ 34,90\n\n🔒 Polícia Penal Federal • padrão Cebraspe (Certo ou Errado)\n• Kit Aprovação: R$ 79,90\n• Simulados: R$ 29,90\n\n💥 Combo Polícia Penal PE + Federal: R$ 139,90\n\n💳 Pix ou cartão, download na hora, sem criar conta. Garantia de 7 dias.\n\n📩 Mande PDF no direct e receba o link. Ou acesse pelo link na bio.\n\nQuestões inéditas, feitas no estilo da banca (não são de provas oficiais). Material independente, sem vínculo com as corporações ou com as bancas.\n\nQual concurso você vai encarar? 👇\n\n#concursopm #pmsp #soldadopm #policiapenal #policiapenalfederal #concursopublico",
+      "status": "aprovado",
+      "aprovado": true,
+      "aprovado_em": "2026-12-06T02:40:00-03:00",
+      "aprovado_por": "Admin (aprovado no chat)",
+      "publicado_em": null,
+      "media_id": null,
+      "fonte_conferida_em": "2026-12-06",
+      "fonte": "Loja diretonaquestao.com.br/materiais (preços do servidor em 06/12/2026)"
     }
   ]
 }
