@@ -3431,6 +3431,72 @@
       "media_id": null,
       "fonte_conferida_em": "2026-12-06",
       "fonte": "Loja diretonaquestao.com.br/materiais (preços do servidor em 06/12/2026)"
+    },
+    {
+      "id": "V01",
+      "semana": "7",
+      "materia": "Banner • PDF PRF",
+      "tipo": "PDF",
+      "data": "2026-12-07",
+      "hora": "09:00",
+      "titulo": "Banner PRF: PDF de Legislação de Trânsito",
+      "slides": [
+        "https://diretonaquestao.com.br/ig/v01/slide-1.jpg"
+      ],
+      "story": "https://diretonaquestao.com.br/ig/v01/story.jpg",
+      "legenda_texto": "📌 PDF PRF: 100 questões inéditas de Legislação de Trânsito 🚔\n\nItens Certo ou Errado no estilo Cebraspe, todos comentados com o trecho do CTB.\n💰 R$ 19,90, pagamento único. Pix ou cartão, download na hora.\n\n📩 Mande PRF no direct e receba uma amostra grátis com 10 questões.\n\nO concurso da PRF ainda não foi autorizado: quem começa antes do edital chega na frente.\n\nQuestões inéditas, feitas no estilo da banca (não são de provas oficiais). Material independente, sem vínculo com os órgãos ou com as bancas.\n\n#concursoprf #prf #legislacaodetransito #ctb #cebraspe #concursopublico",
+      "status": "aprovado",
+      "aprovado": true,
+      "aprovado_em": "2026-12-06T03:10:00-03:00",
+      "aprovado_por": "Admin (aprovado no chat)",
+      "publicado_em": null,
+      "media_id": null,
+      "fonte_conferida_em": "2026-12-06",
+      "fonte": "Preços do servidor (MATERIAIS e MATERIAIS_LOJA) em 06/12/2026"
+    },
+    {
+      "id": "V02",
+      "semana": "7",
+      "materia": "Banner • Materiais em PDF",
+      "tipo": "PDF",
+      "data": "2026-12-07",
+      "hora": "15:00",
+      "titulo": "Banner: kits e simulados PM-SP e Polícia Penal",
+      "slides": [
+        "https://diretonaquestao.com.br/ig/v02/slide-1.jpg"
+      ],
+      "story": "https://diretonaquestao.com.br/ig/v02/story.jpg",
+      "legenda_texto": "📌 KITS E SIMULADOS PARA PM-SP E POLÍCIA PENAL 🚓\n\n👮 PM-SP (Soldado) • padrão Vunesp: Kit R$ 79,90 • Simulados R$ 29,90\n🔒 Polícia Penal PE • padrão Cebraspe: Kit R$ 89,90 • Simulados R$ 34,90\n🔒 Polícia Penal Federal • padrão Cebraspe: Kit R$ 79,90 • Simulados R$ 29,90\n💥 Combo Polícia Penal PE + Federal: R$ 139,90\n\nResumos na ordem do edital, simulados completos e gabarito comentado de todas as alternativas.\n💳 Pix ou cartão, download na hora, sem criar conta. Garantia de 7 dias.\n\n📩 Mande PDF no direct e receba o link. Ou acesse pelo link na bio.\n\nQuestões inéditas, feitas no estilo da banca (não são de provas oficiais). Material independente, sem vínculo com os órgãos ou com as bancas.\n\n#concursopm #pmsp #soldadopm #policiapenal #policiapenalfederal #concursopublico",
+      "status": "aprovado",
+      "aprovado": true,
+      "aprovado_em": "2026-12-06T03:10:00-03:00",
+      "aprovado_por": "Admin (aprovado no chat)",
+      "publicado_em": null,
+      "media_id": null,
+      "fonte_conferida_em": "2026-12-06",
+      "fonte": "Preços do servidor (MATERIAIS e MATERIAIS_LOJA) em 06/12/2026"
+    },
+    {
+      "id": "V03",
+      "semana": "7",
+      "materia": "Banner • PDF INSS",
+      "tipo": "PDF",
+      "data": "2026-12-07",
+      "hora": "21:00",
+      "titulo": "Banner INSS: PDF de 200 questões",
+      "slides": [
+        "https://diretonaquestao.com.br/ig/v03/slide-1.jpg"
+      ],
+      "story": "https://diretonaquestao.com.br/ig/v03/story.jpg",
+      "legenda_texto": "📌 PDF INSS: 200 questões inéditas de Direito Previdenciário e Língua Portuguesa 🏛️\n\nItens Certo ou Errado no estilo Cebraspe, todos comentados com a lei.\n💰 Combo 2 em 1: R$ 29,90 • só Previdenciário (150): R$ 24,90 • só Português (50): R$ 14,90\n💳 Pix ou cartão, download na hora, sem criar conta.\n\n🔗 Acesse pelo link na bio: diretonaquestao.com.br/inss (tem amostra grátis para baixar).\n\nO concurso do INSS ainda não foi autorizado: quem começa antes do edital chega na frente.\n\nQuestões inéditas, feitas no estilo da banca (não são de provas oficiais). Material independente, sem vínculo com os órgãos ou com as bancas.\n\n#concursoinss #inss #direitoprevidenciario #cebraspe #concursopublico",
+      "status": "aprovado",
+      "aprovado": true,
+      "aprovado_em": "2026-12-06T03:10:00-03:00",
+      "aprovado_por": "Admin (aprovado no chat)",
+      "publicado_em": null,
+      "media_id": null,
+      "fonte_conferida_em": "2026-12-06",
+      "fonte": "Preços do servidor (MATERIAIS e MATERIAIS_LOJA) em 06/12/2026"
     }
   ]
 }
