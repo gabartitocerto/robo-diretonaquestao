@@ -1,4 +1,4 @@
-"""Gerador das artes do @diretonaquestao (modelo claro).
+"""Gerador das artes do @diretonaquestao (visual azul-marinho com detalhes amarelos, desde 06/12/2026).
 
 Lê modelo/conteudo.json e grava em posts/<ID>/:
   slide-1.jpg (feed 1080x1350), slide-2.jpg (quando houver), story.jpg (1080x1920),
@@ -28,17 +28,17 @@ RAIZ = os.path.dirname(AQUI)
 TRILHA = os.path.join(AQUI, "trilha.m4a")
 
 SELOS = {
-    "edital": ("EDITAL PUBLICADO", "#1d4ed8", "#fff"),
-    "abertas": ("INSCRIÇÕES ABERTAS", "#15803d", "#fff"),
-    "ultimos": ("ÚLTIMOS DIAS", "#dc2626", "#fff"),
-    "ultimo_dia": ("ÚLTIMO DIA", "#dc2626", "#fff"),
-    "previsto": ("CONCURSO PREVISTO", "#f5b800", "#111827"),
-    "resultado": ("RESULTADO", "#7c3aed", "#fff"),
-    "agenda": ("AGENDA DA SEMANA", "#0b1020", "#ffd200"),
-    "questao": ("QUESTÃO DO DIA", "#0b1020", "#ffd200"),
-    "gratis": ("10 QUESTÕES GRÁTIS", "#15803d", "#fff"),
-    "blackfriday": ("BLACK FRIDAY", "#0b1020", "#ffd200"),
-    "ranking": ("RANKING DA PROVA", "#0b1020", "#ffd200"),
+    "edital": ("EDITAL PUBLICADO", "#ffc61a", "#0a1f44"),
+    "abertas": ("INSCRIÇÕES ABERTAS", "#ffc61a", "#0a1f44"),
+    "ultimos": ("ÚLTIMOS DIAS", "#ef4444", "#fff"),
+    "ultimo_dia": ("ÚLTIMO DIA", "#ef4444", "#fff"),
+    "previsto": ("CONCURSO PREVISTO", "#ffc61a", "#0a1f44"),
+    "resultado": ("RESULTADO", "#ffc61a", "#0a1f44"),
+    "agenda": ("AGENDA DA SEMANA", "#ffc61a", "#0a1f44"),
+    "questao": ("QUESTÃO DO DIA", "#ffc61a", "#0a1f44"),
+    "gratis": ("10 QUESTÕES GRÁTIS", "#ffc61a", "#0a1f44"),
+    "blackfriday": ("BLACK FRIDAY", "#ffc61a", "#0a1f44"),
+    "ranking": ("RANKING DA PROVA", "#ffc61a", "#0a1f44"),
 }
 ICO = {
     "cal": '<rect x="3.5" y="5" width="17" height="16" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/><path d="M8 14h2M12 14h2M16 14h.5M8 17.5h2M12 17.5h2"/>',
@@ -52,17 +52,17 @@ e = html.escape
 
 BASE_CSS = """
 *{box-sizing:border-box;margin:0;padding:0}
-body{width:1080px;height:1350px;font-family:"Poppins","Inter",sans-serif;background:#f7f8fb;color:#0f172a;position:relative;overflow:hidden}
-.cant{position:absolute;width:260px;height:260px;background:VAR_COR;opacity:.12;transform:rotate(45deg)}
-.c1{right:-150px;top:-150px} .c2{left:-150px;bottom:-150px}
+body{width:1080px;height:1350px;font-family:"Poppins","Inter",sans-serif;color:#fff;position:relative;overflow:hidden;
+  background:radial-gradient(120% 80% at 50% 0%,#17448c 0%,#0a1f44 55%,#06142e 100%)}
+.faixa-pe{position:absolute;left:0;right:0;bottom:0;height:14px;background:repeating-linear-gradient(90deg,#ffc61a 0 80px,transparent 80px 126px)}
 .topo{display:flex;justify-content:space-between;align-items:center;padding:52px 60px 0}
 .marca{display:flex;align-items:center;gap:16px}
-.dq{width:74px;height:74px;border-radius:50%;background:#0b1020;color:#ffd200;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:28px;letter-spacing:-1px;border:3px solid #ffd200}
-.marca b{display:block;font-size:26px;line-height:1.1;font-weight:800;letter-spacing:.5px} .marca span{font-size:17px;color:#475569;font-weight:500}
-.reg{font-size:20px;font-weight:700;letter-spacing:2px;border:2.5px solid #0f172a;border-radius:10px;padding:8px 18px}
-.selo{margin:40px 60px 0;background:VAR_COR;color:VAR_TX;font-weight:800;font-size:66px;line-height:1;padding:24px 30px;text-align:center;letter-spacing:.5px;border-radius:6px}
-.pe{position:absolute;left:60px;right:60px;bottom:44px;display:flex;justify-content:space-between;align-items:flex-end;gap:20px;font-size:23px}
-.pe b{font-weight:700} .pe .arroba{font-weight:800;font-size:27px} .pe div:last-child{text-align:right;color:#334155;max-width:600px;line-height:1.25}
+.dq{width:74px;height:74px;border-radius:50%;background:#0a1f44;color:#ffc61a;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:28px;letter-spacing:-1px;border:3px solid #ffc61a}
+.marca b{display:block;font-size:26px;line-height:1.1;font-weight:800;letter-spacing:.5px} .marca span{font-size:17px;color:#aebfe0;font-weight:500}
+.reg{font-size:20px;font-weight:700;letter-spacing:2px;border:2.5px solid #ffc61a;color:#ffc61a;border-radius:10px;padding:8px 18px}
+.selo{margin:40px 60px 0;background:VAR_COR;color:VAR_TX;font-weight:800;font-size:66px;line-height:1;padding:24px 30px;text-align:center;letter-spacing:.5px;border-radius:14px;box-shadow:0 18px 50px rgba(255,198,26,.18)}
+.pe{position:absolute;left:60px;right:60px;bottom:44px;display:flex;justify-content:space-between;align-items:flex-end;gap:20px;font-size:23px;color:#aebfe0}
+.pe b{font-weight:700;color:#fff} .pe .arroba{font-weight:800;font-size:27px;color:#fff} .pe div:last-child{text-align:right;max-width:600px;line-height:1.25}
 """
 
 
@@ -70,9 +70,8 @@ def casca(n, corpo, css, subtitulo="Notícias de concursos"):
     selo, cor, tx = SELOS[n["selo"]]
     estilo = (BASE_CSS + css).replace("VAR_COR", cor).replace("VAR_TX", tx)
     return f'''<!doctype html><html><head><meta charset="utf-8"><style>{estilo}</style></head><body>
-<div class="cant c1"></div><div class="cant c2"></div>
 <div class="topo"><div class="marca"><div class="dq">DQ</div><div><b>DIRETO NA QUESTÃO</b><span>{e(subtitulo)}</span></div></div><div class="reg">{e(n.get("regiao", "RS"))}</div></div>
-{corpo}</body></html>'''
+{corpo}<div class="faixa-pe"></div></body></html>'''
 
 
 def pag_noticia(n):
@@ -82,17 +81,17 @@ def pag_noticia(n):
         for i, r, v in n["linhas"]
     )
     css = f"""
-.org{{padding:34px 60px 0}} .org b{{display:block;font-size:44px;font-weight:800;line-height:1.1}} .org span{{font-size:30px;color:#334155;font-weight:500}}
-.traco{{width:110px;height:8px;background:{cor};margin:16px 60px 0;border-radius:4px}}
+.org{{padding:34px 60px 0}} .org b{{display:block;font-size:44px;font-weight:800;line-height:1.1}} .org span{{font-size:30px;color:#aebfe0;font-weight:500}}
+.traco{{width:110px;height:8px;background:#ffc61a;margin:16px 60px 0;border-radius:4px}}
 .cargo{{padding:22px 60px 0;font-size:{n.get("tam_cargo", 88)}px;font-weight:800;line-height:1.02;letter-spacing:-1.5px;text-transform:uppercase}}
 .sal{{display:flex;align-items:center;gap:22px;padding:20px 60px 0}}
-.sal small{{font-size:21px;font-weight:700;line-height:1.15;text-transform:uppercase;letter-spacing:.5px;color:#334155}}
-.sal i{{width:4px;height:74px;background:{cor};border-radius:2px}}
-.sal b{{font-size:{n.get("tam_salario", 78)}px;font-weight:800;letter-spacing:-2px;line-height:1}}
-.faixa{{margin:26px 60px 0;background:#0b1020;color:#ffd200;text-align:center;font-weight:700;font-size:{n.get("tam_faixa", 34)}px;padding:13px;letter-spacing:.5px;border-radius:6px}}
-.box{{margin:24px 60px 0;border:3.5px solid {cor};border-radius:22px;background:#fff;padding:6px 30px}}
+.sal small{{font-size:21px;font-weight:700;line-height:1.15;text-transform:uppercase;letter-spacing:.5px;color:#aebfe0}}
+.sal i{{width:4px;height:74px;background:#ffc61a;border-radius:2px}}
+.sal b{{font-size:{n.get("tam_salario", 78)}px;font-weight:800;letter-spacing:-2px;line-height:1;color:#ffc61a}}
+.faixa{{margin:26px 60px 0;background:rgba(255,198,26,.12);border:2px solid rgba(255,198,26,.55);color:#ffc61a;text-align:center;font-weight:700;font-size:{n.get("tam_faixa", 34)}px;padding:13px;letter-spacing:.5px;border-radius:6px}}
+.box{{margin:24px 60px 0;border-radius:26px;background:#fff;color:#0a1f44;padding:6px 30px}}
 .ln{{display:flex;align-items:center;gap:26px;padding:15px 0;border-bottom:2.5px solid #e2e8f0}} .ln:last-child{{border:0}}
-.ln svg{{width:62px;height:62px;flex:none;fill:none;stroke:{cor};stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}}
+.ln svg{{width:62px;height:62px;flex:none;fill:none;stroke:#0a1f44;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}}
 .ln small{{display:block;font-size:20px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#475569}}
 .ln b{{font-size:{n.get("tam_linha", 38)}px;font-weight:700;line-height:1.12}}
 """
@@ -114,13 +113,13 @@ def pag_agenda(n):
     )
     css = """
 .tit{padding:28px 60px 0;font-size:60px;font-weight:800;line-height:1.05;letter-spacing:-1px}
-.sub{padding:4px 60px 0;font-size:27px;color:#334155;font-weight:500}
+.sub{padding:4px 60px 0;font-size:27px;color:#d6e0f5;font-weight:500}
 .lista{margin:22px 60px 0;display:flex;flex-direction:column;gap:11px}
-.it{display:flex;align-items:stretch;background:#fff;border:3px solid #0b1020;border-radius:18px;overflow:hidden}
-.dt{flex:none;width:190px;background:#0b1020;color:#ffd200;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:8px 6px}
-.dt b{font-size:38px;font-weight:800;line-height:1} .dt span{font-size:17px;font-weight:600;color:#fff;letter-spacing:.5px;margin-top:5px;text-transform:uppercase}
+.it{display:flex;align-items:stretch;background:#fff;color:#0a1f44;border-radius:18px;overflow:hidden}
+.dt{flex:none;width:190px;background:#ffc61a;color:#0a1f44;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:8px 6px}
+.dt b{font-size:38px;font-weight:800;line-height:1} .dt span{font-size:17px;font-weight:600;color:#0a1f44;letter-spacing:.5px;margin-top:5px;text-transform:uppercase}
 .tx{padding:9px 22px;display:flex;flex-direction:column;justify-content:center}
-.tx b{font-size:30px;font-weight:800;line-height:1.1} .tx span{font-size:21px;color:#334155;font-weight:500;margin-top:2px}
+.tx b{font-size:30px;font-weight:800;line-height:1.1} .tx span{font-size:21px;color:#475569;font-weight:500;margin-top:2px}
 """
     corpo = f'''<div class="selo">{SELOS[n["selo"]][0]}</div>
 <div class="tit">{e(n["titulo_arte"])}</div><div class="sub">{e(n["subtitulo"])}</div>
@@ -137,11 +136,11 @@ def pag_questao(n, slide):
             f'<div class="al"><i>{letras[k]}</i><span>{e(a)}</span></div>' for k, a in enumerate(q["alternativas"])
         )
         css = f"""
-.chip{{margin:26px 60px 0;display:inline-block;background:#e2e8f0;border-radius:999px;padding:9px 24px;font-size:24px;font-weight:700;color:#0f172a}}
+.chip{{margin:26px 60px 0;display:inline-block;background:rgba(255,198,26,.12);border:2px solid rgba(255,198,26,.5);border-radius:999px;padding:9px 24px;font-size:24px;font-weight:700;color:#ffc61a}}
 .enun{{padding:22px 60px 0;font-size:{q.get("tam_enunciado", 42)}px;font-weight:700;line-height:1.22}}
 .alts{{margin:28px 60px 0;display:flex;flex-direction:column;gap:14px}}
-.al{{display:flex;align-items:center;gap:22px;background:#fff;border:3px solid #cbd5e1;border-radius:18px;padding:15px 22px}}
-.al i{{flex:none;width:58px;height:58px;border-radius:50%;background:#0b1020;color:#ffd200;font-style:normal;font-weight:800;font-size:30px;display:flex;align-items:center;justify-content:center}}
+.al{{display:flex;align-items:center;gap:22px;background:#fff;color:#0a1f44;border-radius:18px;padding:15px 22px}}
+.al i{{flex:none;width:58px;height:58px;border-radius:50%;background:#0a1f44;color:#ffc61a;font-style:normal;font-weight:800;font-size:30px;display:flex;align-items:center;justify-content:center}}
 .al span{{font-size:{q.get("tam_alt", 34)}px;font-weight:600;line-height:1.15}}
 """
         corpo = f'''<div class="selo">{SELOS[n["selo"]][0]}</div>
@@ -152,14 +151,14 @@ def pag_questao(n, slide):
     else:
         c = q["correta"]
         css = f"""
-.gab{{margin:40px 60px 0;background:#15803d;color:#fff;border-radius:22px;padding:30px 36px;display:flex;align-items:center;gap:30px}}
+.gab{{margin:40px 60px 0;background:#16a34a;color:#fff;border-radius:22px;padding:30px 36px;display:flex;align-items:center;gap:30px}}
 .gab i{{flex:none;width:130px;height:130px;border-radius:50%;background:#fff;color:#15803d;font-style:normal;font-weight:800;font-size:84px;display:flex;align-items:center;justify-content:center}}
 .gab small{{display:block;font-size:26px;font-weight:700;letter-spacing:2px}} .gab b{{font-size:{q.get("tam_resposta", 44)}px;font-weight:800;line-height:1.1}}
-.h{{padding:34px 60px 0;font-size:24px;font-weight:800;letter-spacing:2px;color:#475569;text-transform:uppercase}}
-.exp{{padding:10px 60px 0;font-size:{q.get("tam_explicacao", 36)}px;font-weight:500;line-height:1.3}} .exp b{{font-weight:800}}
-.fund{{margin:26px 60px 0;border-left:8px solid #0b1020;padding:6px 0 6px 22px;font-size:26px;color:#334155;font-weight:500}}
-.app{{position:absolute;left:60px;right:60px;bottom:140px;background:#0b1020;color:#fff;border-radius:22px;padding:28px 34px}}
-.app b{{display:block;color:#ffd200;font-size:40px;font-weight:800;line-height:1.1}} .app span{{font-size:27px;font-weight:500}}
+.h{{padding:34px 60px 0;font-size:24px;font-weight:800;letter-spacing:2px;color:#ffc61a;text-transform:uppercase}}
+.exp{{padding:10px 60px 0;font-size:{q.get("tam_explicacao", 36)}px;font-weight:500;line-height:1.3;color:#e7edf9}} .exp b{{font-weight:800;color:#fff}}
+.fund{{margin:26px 60px 0;border-left:8px solid #ffc61a;padding:6px 0 6px 22px;font-size:26px;color:#c7d3ea;font-weight:500}} .fund b{{color:#ffc61a}}
+.app{{position:absolute;left:60px;right:60px;bottom:140px;background:#ffc61a;color:#0a1f44;border-radius:22px;padding:28px 34px;box-shadow:0 18px 50px rgba(255,198,26,.25)}}
+.app b{{display:block;color:#0a1f44;font-size:40px;font-weight:800;line-height:1.1}} .app span{{font-size:27px;font-weight:500}}
 """
         corpo = f'''<div class="gab"><i>{letras[c]}</i><div><small>GABARITO</small><b>{e(q["alternativas"][c])}</b></div></div>
 <div class="h">Por quê?</div><div class="exp">{q["explicacao"]}</div>
@@ -171,10 +170,10 @@ def pag_questao(n, slide):
 
 def story(src, dst, W=1080, H=1920):
     a = Image.open(src).convert("RGB")
+    t = Image.new("RGB", (W, H), (6, 20, 46))
     y = (H - a.height) // 2
-    t = Image.new("RGB", (W, H), a.getpixel((540, 2)))
-    t.paste(a.crop((0, 0, W, 1)).resize((W, y)), (0, 0))
-    t.paste(a.crop((0, a.height - 1, W, a.height)).resize((W, H - y - a.height)), (0, y + a.height))
+    topo = a.crop((0, 0, W, 1)).resize((W, y))
+    t.paste(topo, (0, 0))
     t.paste(a, (0, y))
     t.save(dst, "JPEG", quality=92)
 
