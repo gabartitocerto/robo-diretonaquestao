@@ -3543,6 +3543,28 @@
       "aprovado_por": "Admin (aprovado no chat: \"Sim, faz os posts\")",
       "fonte_conferida_em": "2026-12-12",
       "fonte": "Lei Orgânica de Sapucaia do Sul, art. 89, § 1º; loja diretonaquestao.com.br/materiais (R$ 19,90 em 12/12/2026)"
+    },
+    {
+      "id": "L04",
+      "semana": "7",
+      "materia": "Lançamento • Reels materiais RS",
+      "tipo": "PDF",
+      "data": "2026-12-12",
+      "hora": "17:47",
+      "titulo": "Reels: materiais GCM Sapucaia, Lei Orgânica e PGE-RS",
+      "video_url": "https://diretonaquestao.com.br/ig/l04/reel.mp4",
+      "cover_url": "https://diretonaquestao.com.br/ig/l04/capa.jpg",
+      "slides": [
+        "https://diretonaquestao.com.br/ig/l04/capa.jpg"
+      ],
+      "story": "https://diretonaquestao.com.br/ig/l04/story.jpg",
+      "legenda_texto": "MATERIAIS NOVOS PARA CONCURSOS DO RS 🛡️📚\n\n🛡️ GCM Sapucaia do Sul • banca INQC • prova em 28/02/2027\n• Kit Aprovação: R$ 79,90\n• Simulados (3 provas de 50 questões): R$ 29,90\n• NOVO: 200 Questões da Lei Orgânica de Sapucaia do Sul: R$ 19,90\n\n⚖️ PGE-RS • Técnico Administrativo • padrão Fundatec (pré-edital)\n• Kit Técnico Administrativo: R$ 79,90\n• Simulados com redação: R$ 29,90\n\n📱 No app: 500 questões no padrão INQC para a GCM Sapucaia e 150 no padrão Fundatec para a PGE-RS. Grátis, 10 por dia.\n\n💳 Pix ou cartão, download na hora, sem criar conta. Garantia de 7 dias.\n\n📩 Mande PDF no direct e receba o link. Ou acesse pelo link na bio.\n\nQuestões inéditas, feitas no estilo da banca (não são de provas oficiais). Material independente, sem vínculo com as bancas, a Prefeitura de Sapucaia do Sul ou a PGE-RS.\n\n#guardamunicipal #gcm #sapucaiadosul #pgers #concursors #concursopublico",
+      "status": "aprovado",
+      "aprovado": true,
+      "aprovado_em": "2026-12-12T17:47:06-03:00",
+      "aprovado_por": "Admin (pedido no chat: carrossel com áudio, \"tem que ser agora\")",
+      "fonte_conferida_em": "2026-12-12",
+      "fonte": "Loja diretonaquestao.com.br/materiais (preços do servidor em 12/12/2026)"
     }
   ]
 }
