@@ -3567,6 +3567,78 @@
       "fonte": "Loja diretonaquestao.com.br/materiais (preços do servidor em 12/12/2026)",
       "publicado_em": "2026-12-12T17:48:35-03:00",
       "media_id": "18122151139790972"
+    },
+    {
+      "id": "Q42",
+      "semana": "9",
+      "materia": "Questão • Português",
+      "tipo": "Questão do dia",
+      "data": "2026-12-26",
+      "hora": "19:00",
+      "titulo": "Questão do dia: ortografia de exceção",
+      "slides": [
+        "posts/Q42/slide-1.jpg",
+        "posts/Q42/slide-2.jpg"
+      ],
+      "story": "posts/Q42/story.jpg",
+      "legenda": "posts/Q42/legenda.txt",
+      "legenda_texto": "QUESTÃO DO DIA 🧠 Qual destas palavras está escrita do jeito certo?\n\nResponda nos comentários (A, B, C, D ou E) antes de arrastar para o lado. O gabarito comentado está no segundo slide.\n\nQuestão inédita, feita no estilo da banca Objetiva (não é de prova oficial).\n\n📲 Quer 10 questões grátis? Mande QUERO no nosso direct que o link chega na hora (também está na bio).\n📌 Salve para revisar e mande para quem estuda com você.\n\n#questaodeconcurso #portugues #objetiva #concursopublico #concursosrs",
+      "status": "aprovado",
+      "aprovado": true,
+      "aprovado_em": "2026-12-13T07:07:32-03:00",
+      "aprovado_por": "Rotina automática (autorizada pelo dono em 26/11/2026)",
+      "publicado_em": null,
+      "media_id": null,
+      "fonte_conferida_em": "2026-12-13",
+      "fonte": "Questão inédita do app Direto na Questão (estilo Objetiva) • Acordo Ortográfico da Língua Portuguesa; VOLP."
+    },
+    {
+      "id": "Q43",
+      "semana": "9",
+      "materia": "Questão • Matemática",
+      "tipo": "Questão do dia",
+      "data": "2026-12-27",
+      "hora": "12:15",
+      "titulo": "Questão do dia: MMC no dia a dia",
+      "slides": [
+        "posts/Q43/slide-1.jpg",
+        "posts/Q43/slide-2.jpg"
+      ],
+      "story": "posts/Q43/story.jpg",
+      "legenda": "posts/Q43/legenda.txt",
+      "legenda_texto": "QUESTÃO DO DIA 🧠 Em quantos segundos as duas luzes piscam juntas de novo?\n\nResponda nos comentários (A, B, C, D ou E) antes de arrastar para o lado. O gabarito comentado está no segundo slide.\n\nQuestão inédita, feita no estilo da banca Legalle (não é de prova oficial).\n\n📲 Quer 10 questões grátis? Mande QUERO no nosso direct que o link chega na hora (também está na bio).\n📌 Salve para revisar e mande para quem estuda com você.\n\n#questaodeconcurso #matematica #legalle #concursopublico #concursosrs",
+      "status": "aprovado",
+      "aprovado": true,
+      "aprovado_em": "2026-12-13T07:07:32-03:00",
+      "aprovado_por": "Rotina automática (autorizada pelo dono em 26/11/2026)",
+      "publicado_em": null,
+      "media_id": null,
+      "fonte_conferida_em": "2026-12-13",
+      "fonte": "Questão inédita do app Direto na Questão (estilo Legalle) • Aritmética: mínimo múltiplo comum (MMC)."
+    },
+    {
+      "id": "Q44",
+      "semana": "9",
+      "materia": "Questão • Dir. Administrativo",
+      "tipo": "Questão do dia",
+      "data": "2026-12-27",
+      "hora": "19:00",
+      "titulo": "Questão do dia: nepotismo (Súmula Vinculante 13)",
+      "slides": [
+        "posts/Q44/slide-1.jpg",
+        "posts/Q44/slide-2.jpg"
+      ],
+      "story": "posts/Q44/story.jpg",
+      "legenda": "posts/Q44/legenda.txt",
+      "legenda_texto": "QUESTÃO DO DIA 🧠 Até que grau de parentesco a SV 13 proíbe o nepotismo?\n\nResponda nos comentários (A, B, C, D ou E) antes de arrastar para o lado. O gabarito comentado está no segundo slide.\n\nQuestão inédita, feita no estilo da banca Fundatec (não é de prova oficial).\n\n📲 Quer 10 questões grátis? Mande QUERO no nosso direct que o link chega na hora (também está na bio).\n📌 Salve para revisar e mande para quem estuda com você.\n\n#questaodeconcurso #direitoadministrativo #fundatec #concursopublico #concursosrs",
+      "status": "aprovado",
+      "aprovado": true,
+      "aprovado_em": "2026-12-13T07:07:32-03:00",
+      "aprovado_por": "Rotina automática (autorizada pelo dono em 26/11/2026)",
+      "publicado_em": null,
+      "media_id": null,
+      "fonte_conferida_em": "2026-12-13",
+      "fonte": "Questão inédita do app Direto na Questão (estilo Fundatec) • STF, Súmula Vinculante nº 13; CF/1988, art. 37, caput."
     }
   ]
 }

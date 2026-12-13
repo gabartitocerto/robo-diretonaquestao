@@ -3278,5 +3278,95 @@
    "fundamento": "CF/1988, art. 37, caput."
   },
   "legenda": "QUESTÃO DO DIA 🧠 Qual destes princípios NÃO está escrito no caput do art. 37?\n\nResponda nos comentários (A, B, C, D ou E) antes de arrastar para o lado. O gabarito comentado está no segundo slide.\n\nQuestão inédita, feita no estilo da banca FCC (não é de prova oficial).\n\n📲 Quer 10 questões grátis? Mande QUERO no nosso direct que o link chega na hora (também está na bio).\n📌 Salve para revisar e mande para quem estuda com você.\n\n#questaodeconcurso #direitoconstitucional #direitoadministrativo #fcc #concursopublico"
+ },
+ {
+  "id": "Q42",
+  "modelo": "questao",
+  "data": "2026-12-26",
+  "hora": "19:00",
+  "titulo": "Questão do dia: ortografia de exceção",
+  "materia": "Questão • Português",
+  "tipo": "Questão do dia",
+  "fonte_fila": "Questão inédita do app Direto na Questão (estilo Objetiva) • Acordo Ortográfico da Língua Portuguesa; VOLP.",
+  "fonte_conferida_em": "2026-12-13",
+  "selo": "questao",
+  "regiao": "PORTUGUÊS",
+  "semana": "9",
+  "questao": {
+   "chip": "Português • ortografia • estilo Objetiva",
+   "enunciado": "Assinale a alternativa em que a palavra está escrita de acordo com a norma ortográfica vigente.",
+   "alternativas": [
+    "Excessão.",
+    "Exceção.",
+    "Eceção.",
+    "Exeção.",
+    "Esceção."
+   ],
+   "correta": 1,
+   "tam_explicacao": 34,
+   "explicacao": "A forma correta é <b>exceção</b>: vem do latim <i>exceptio</i> e se escreve com <b>x</b> e <b>ç</b>.<br><br>Atenção: <b>excesso</b> (com ss) é outra palavra, que significa \"o que passa do limite\".",
+   "fundamento": "Acordo Ortográfico da Língua Portuguesa; VOLP."
+  },
+  "legenda": "QUESTÃO DO DIA 🧠 Qual destas palavras está escrita do jeito certo?\n\nResponda nos comentários (A, B, C, D ou E) antes de arrastar para o lado. O gabarito comentado está no segundo slide.\n\nQuestão inédita, feita no estilo da banca Objetiva (não é de prova oficial).\n\n📲 Quer 10 questões grátis? Mande QUERO no nosso direct que o link chega na hora (também está na bio).\n📌 Salve para revisar e mande para quem estuda com você.\n\n#questaodeconcurso #portugues #objetiva #concursopublico #concursosrs"
+ },
+ {
+  "id": "Q43",
+  "modelo": "questao",
+  "data": "2026-12-27",
+  "hora": "12:15",
+  "titulo": "Questão do dia: MMC no dia a dia",
+  "materia": "Questão • Matemática",
+  "tipo": "Questão do dia",
+  "fonte_fila": "Questão inédita do app Direto na Questão (estilo Legalle) • Aritmética: mínimo múltiplo comum (MMC).",
+  "fonte_conferida_em": "2026-12-13",
+  "selo": "questao",
+  "regiao": "MATEMÁTICA",
+  "semana": "9",
+  "questao": {
+   "chip": "Matemática • MMC • estilo Legalle",
+   "enunciado": "Duas luzes de sinalização acendem juntas às 8h. A primeira pisca a cada 6 segundos e a segunda, a cada 8 segundos. Depois das 8h, as duas voltarão a piscar ao mesmo tempo após:",
+   "alternativas": [
+    "14 segundos.",
+    "18 segundos.",
+    "24 segundos.",
+    "36 segundos.",
+    "48 segundos."
+   ],
+   "correta": 2,
+   "tam_explicacao": 34,
+   "explicacao": "O tempo para as luzes coincidirem é o <b>MMC</b> de 6 e 8.<br><br>6 = 2 × 3 e 8 = 2³. MMC = 2³ × 3 = <b>24 segundos</b>.",
+   "fundamento": "Aritmética: mínimo múltiplo comum (MMC)."
+  },
+  "legenda": "QUESTÃO DO DIA 🧠 Em quantos segundos as duas luzes piscam juntas de novo?\n\nResponda nos comentários (A, B, C, D ou E) antes de arrastar para o lado. O gabarito comentado está no segundo slide.\n\nQuestão inédita, feita no estilo da banca Legalle (não é de prova oficial).\n\n📲 Quer 10 questões grátis? Mande QUERO no nosso direct que o link chega na hora (também está na bio).\n📌 Salve para revisar e mande para quem estuda com você.\n\n#questaodeconcurso #matematica #legalle #concursopublico #concursosrs"
+ },
+ {
+  "id": "Q44",
+  "modelo": "questao",
+  "data": "2026-12-27",
+  "hora": "19:00",
+  "titulo": "Questão do dia: nepotismo (Súmula Vinculante 13)",
+  "materia": "Questão • Dir. Administrativo",
+  "tipo": "Questão do dia",
+  "fonte_fila": "Questão inédita do app Direto na Questão (estilo Fundatec) • STF, Súmula Vinculante nº 13; CF/1988, art. 37, caput.",
+  "fonte_conferida_em": "2026-12-13",
+  "selo": "questao",
+  "regiao": "DIR. ADMINISTRATIVO",
+  "semana": "9",
+  "questao": {
+   "chip": "Dir. Administrativo • nepotismo • estilo Fundatec",
+   "enunciado": "Segundo a Súmula Vinculante nº 13 do STF, a nomeação de cônjuge, companheiro ou parente da autoridade nomeante, em linha reta, colateral ou por afinidade, para cargo em comissão é vedada até o:",
+   "alternativas": [
+    "Primeiro grau.",
+    "Segundo grau.",
+    "Terceiro grau.",
+    "Quarto grau.",
+    "Quinto grau."
+   ],
+   "correta": 2,
+   "tam_explicacao": 34,
+   "explicacao": "A SV 13 veda o nepotismo em linha reta, colateral ou por afinidade <b>até o terceiro grau</b>, inclusive.<br><br>Entram, por exemplo, pais, filhos, irmãos, avós, netos, tios e sobrinhos.",
+   "fundamento": "STF, Súmula Vinculante nº 13; CF/1988, art. 37, caput."
+  },
+  "legenda": "QUESTÃO DO DIA 🧠 Até que grau de parentesco a SV 13 proíbe o nepotismo?\n\nResponda nos comentários (A, B, C, D ou E) antes de arrastar para o lado. O gabarito comentado está no segundo slide.\n\nQuestão inédita, feita no estilo da banca Fundatec (não é de prova oficial).\n\n📲 Quer 10 questões grátis? Mande QUERO no nosso direct que o link chega na hora (também está na bio).\n📌 Salve para revisar e mande para quem estuda com você.\n\n#questaodeconcurso #direitoadministrativo #fundatec #concursopublico #concursosrs"
  }
 ]
