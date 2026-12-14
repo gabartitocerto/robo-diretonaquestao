@@ -22,6 +22,8 @@ Pasta do projeto: `C:\Users\ADM\.gemini\antigravity\scratch\robo-diretonaquestao
    Boas fontes para achar: pciconcursos.com.br, sites das bancas, Diário Oficial (DOE-RS, DOU, FAMURS), site do órgão.
 4. **Conferir na fonte oficial** (edital ou Diário Oficial ou site da banca/órgão) TODOS os números:
    vagas, cargos, salários, datas de inscrição, taxa, data da prova, banca. Nunca inventar.
+   - Dica: baixe o PDF do edital para a pasta `.tmp/` do projeto (não vai para o GitHub) e leia o arquivo.
+     Ex. Legalle: portal.institutolegalle.org.br/edital/index/abertos → página do concurso → "Edital de Abertura".
    - Não repetir concurso que já saiu nos últimos 20 dias (procure o órgão em `modelo/conteudo.json`),
      a menos que seja "últimos dias" ou fato novo.
    - Não usar notícia com inscrição já encerrada.
