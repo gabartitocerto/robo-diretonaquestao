@@ -7,6 +7,10 @@ on:
     # então o horário de cada post é quem manda, não este relógio.
     - cron: "7,22,37,52 9-23 * * *"
     - cron: "7,22,37,52 0-2 * * *"
+    # Reforço nos 2 horários fixos (o GitHub às vezes pula execuções agendadas):
+    # a cada 5 min das 12:00 às 13:55 e das 19:00 às 20:55 de Brasília.
+    - cron: "*/5 15,16 * * *"
+    - cron: "*/5 22,23 * * *"
   workflow_dispatch:
     inputs:
       modo:

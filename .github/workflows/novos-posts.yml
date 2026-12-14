@@ -1,0 +1,81 @@
+name: Criar artes dos posts novos e colocar na fila
+
+# Roda sozinho quando a rotina diária (Antigravity, 10h) salva posts novos em modelo/conteudo.json.
+# Para cada post do conteudo.json que ainda NÃO tem arte (posts/<ID>/slide-1.jpg):
+#   1) cria as artes, o story e o Reels (gerar_posts.py)
+#   2) coloca o post na fila.json já aprovado (rotina automática aprovada pelo dono em 26/11/2026)
+# Post já publicado nunca é mexido.
+
+on:
+  push:
+    branches: [main]
+    paths: ["modelo/conteudo.json"]
+  workflow_dispatch:
+    inputs:
+      ids:
+        description: "IDs separados por espaço (vazio = todos os que ainda não têm arte)"
+        required: false
+        default: ""
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  group: postar-instagram
+  cancel-in-progress: false
+
+jobs:
+  novos:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Quais posts precisam de arte?
+        id: ids
+        env:
+          IDS_MANUAL: ${{ github.event.inputs.ids }}
+        run: |
+          if [ -n "$IDS_MANUAL" ]; then IDS="$IDS_MANUAL"; else
+          IDS=$(python - <<'PY'
+          import json, os
+          fila = {p["id"]: p for p in json.load(open("fila.json", encoding="utf-8"))["posts"]}
+          novos = []
+          for n in json.load(open("modelo/conteudo.json", encoding="utf-8")):
+              if fila.get(n["id"], {}).get("publicado_em"):
+                  continue
+              if not os.path.exists(f"posts/{n['id']}/slide-1.jpg"):
+                  novos.append(n["id"])
+          print(" ".join(novos))
+          PY
+          )
+          fi
+          echo "Posts novos: ${IDS:-nenhum}"
+          echo "ids=$IDS" >> "$GITHUB_OUTPUT"
+      - name: Instalar fonte Poppins, ffmpeg e Playwright
+        if: steps.ids.outputs.ids != ''
+        run: |
+          mkdir -p ~/.local/share/fonts
+          for p in Regular Medium SemiBold Bold ExtraBold; do
+            curl -fsSL -o ~/.local/share/fonts/Poppins-$p.ttf "https://raw.githubusercontent.com/google/fonts/main/ofl/poppins/Poppins-$p.ttf"
+          done
+          fc-cache -f >/dev/null
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
+          pip install -q playwright Pillow
+          python -m playwright install --with-deps chromium >/dev/null
+      - name: Criar as artes e colocar na fila
+        if: steps.ids.outputs.ids != ''
+        env:
+          IDS: ${{ steps.ids.outputs.ids }}
+        run: |
+          python modelo/gerar_posts.py $IDS
+          python modelo/atualizar_fila.py "Rotina automática diária (Antigravity)"
+      - name: Salvar no repositório
+        if: steps.ids.outputs.ids != ''
+        run: |
+          git config user.name "robo-diretonaquestao"
+          git config user.email "robo-diretonaquestao@users.noreply.github.com"
+          git add posts fila.json
+          git diff --cached --quiet || (git commit -m "Posts novos com arte: ${{ steps.ids.outputs.ids }}" && git pull --rebase && git push)

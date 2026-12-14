@@ -23,9 +23,19 @@ e destaca o cargo com mais vagas ou o de nível médio.
 
 ## Horários
 
-- **2 posts por dia** a partir de 07/12/2026 (pedido do dono em 06/12/2026): **12:15** (almoço) e **19:00** (depois do trabalho).
-- **Sábado: 11:00** (agenda da semana) e **19:00**. Domingo: 12:15 e 19:00.
+- **Desde 15/12/2026 (pedido do dono em 14/12/2026): 2 posts por dia, todos os dias.**
+  - **12:15 → notícia de concurso** (RS ou nacional), sempre atual e conferida na fonte.
+  - **19:00 → questão do dia.**
 - O robô nunca solta dois posts com menos de 2 horas de diferença.
+
+## Rotina diária das notícias (Antigravity, 10h)
+
+- Todo dia às 10h (no computador do dono, que precisa estar ligado) o Antigravity pesquisa
+  concursos do **RS e nacionais** (editais publicados, inscrições abertas, últimos dias, previstos),
+  confere na fonte oficial e escreve o post das 12:15 de hoje e de amanhã em `modelo/conteudo.json`.
+- Ao salvar no GitHub, o workflow **"Criar artes dos posts novos e colocar na fila"** cria a arte,
+  o story e o Reels na nuvem e coloca o post na `fila.json` já aprovado.
+- Reorganizar horários em lote: `node modelo/reorganizar_horarios.mjs AAAA-MM-DD`.
 
 ## Regras que não mudam
 

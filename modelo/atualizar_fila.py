@@ -6,6 +6,7 @@
 
 Uso:  python modelo/atualizar_fila.py "Nome de quem aprovou"
 Sem o nome, os posts entram como NÃO aprovados (o robô não publica).
+Opcional: variável IDS="N55 N56" para mexer só nesses posts.
 """
 import datetime
 import json
@@ -23,8 +24,11 @@ def main():
     agora = datetime.datetime.now(ZoneInfo("America/Sao_Paulo")).isoformat(timespec="seconds")
     fila = json.load(open(FILA, encoding="utf-8"))
     por_id = {p["id"]: p for p in fila["posts"]}
+    so_ids = set(os.environ.get("IDS", "").split())
     for n in json.load(open(os.path.join(AQUI, "conteudo.json"), encoding="utf-8")):
         pid = n["id"]
+        if so_ids and pid not in so_ids:
+            continue
         pasta = f"posts/{pid}"
         if not os.path.exists(os.path.join(RAIZ, pasta, "slide-1.jpg")):
             print(pid, "sem arte: rode antes  python modelo/gerar_posts.py", pid)
