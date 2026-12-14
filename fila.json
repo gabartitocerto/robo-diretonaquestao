@@ -3665,6 +3665,31 @@
       "fonte": "Loja diretonaquestao.com.br/materiais (Kit Completo PGE-RS, R$ 79,90, 13/12/2026)",
       "publicado_em": "2026-12-13T15:03:26-03:00",
       "media_id": "18117747259869285"
+    },
+    {
+      "id": "N55",
+      "semana": "9",
+      "materia": "Notícia • RS",
+      "tipo": "Inscrições abertas",
+      "data": "2026-12-15",
+      "hora": "12:15",
+      "titulo": "Vera Cruz/RS: concurso com 30 vagas e salários até R$ 8.487",
+      "slides": [
+        "posts/N55/slide-1.jpg"
+      ],
+      "story": "posts/N55/story.jpg",
+      "legenda": "posts/N55/legenda.txt",
+      "legenda_texto": "INSCRIÇÕES ABERTAS: a Prefeitura e a Câmara de Vera Cruz/RS abriram concurso com 30 vagas imediatas + cadastro reserva e salários de até R$ 8.487.\n\n🧒 Auxiliar de Educação (médio): 24 vagas • R$ 1.804 (30h)\n🧠 Psicólogo Educacional: 3 vagas • R$ 8.487\n📊 Auditor de Controle Interno: 1 vaga • R$ 8.487\n🤝 Assistente Social Educacional: 1 vaga • R$ 8.487\n🏛️ Agente de Contratação (Câmara): 1 vaga • R$ 2.996\n📋 Cadastro reserva: Técnico de Enfermagem, Agente Educacional, Fiscal Sanitário, Técnico em Contabilidade, Vigia e mais\n\n🍽️ Mais auxílio-alimentação de R$ 570 e vale-feira de R$ 50\n📅 Inscrições até 07/01/2027, às 18h, no site do Instituto Legalle\n💳 Taxas: R$ 100 (fundamental, médio e técnico) e R$ 160 (superior)\n🆓 Isenção para quem está no CadÚnico: pedido só até 15/12\n📝 Prova objetiva: data provável em 14/02/2027\n\n📰 Fonte: Edital nº 417/2026 (Concurso Público 01/2026 do Município e da Câmara de Vera Cruz) e retificação nº 418/2026, organizados pelo Instituto Legalle (institutolegalle.org.br). Leia o edital antes de se inscrever.\n\n📌 Mande para quem é do Vale do Rio Pardo e quer uma vaga pública.\n📲 Quer 10 questões grátis? Mande QUERO no nosso direct que o link chega na hora (também está na bio).\n\n#veracruzrs #concursosrs #legalle #concursoprefeitura #concursopublico #inscricoesabertas",
+      "status": "aprovado",
+      "aprovado": true,
+      "aprovado_em": "2026-12-14T14:26:10-03:00",
+      "aprovado_por": "Rotina automática diária (Antigravity)",
+      "publicado_em": null,
+      "media_id": null,
+      "fonte_conferida_em": "2026-12-14",
+      "fonte": "Edital nº 417/2026 – Abertura e Inscrições (Concurso Público 01/2026, Município e Câmara de Vera Cruz) e Edital nº 418/2026 – Retificação • Instituto Legalle",
+      "expira_em": "2027-01-07 18:00",
+      "video_url": "posts/N55/slide-1.mp4"
     }
   ]
 }
