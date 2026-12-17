@@ -1,13 +1,14 @@
-name: Piloto automático diário na nuvem (abastece 12h15 e 19h se faltar)
+name: Piloto automático diário 100% na nuvem (abastece 12h15 e 19h)
 
-# Roda todo dia às 10:45 de Brasília (13:45 UTC), mesmo com o computador desligado:
-# - Se a rotina das 10:00 (Antigravity) já abasteceu o dia, não faz nada.
-# - Se o computador estava desligado e faltar post das 12:15 ou questão das 19:00,
-#   cria automaticamente o post verificado, gera as artes/Story/Reels e aprova na fila.json.
+# Roda 100% nos servidores do GitHub (sem depender de nenhum PC ligado), todo dia às 10:00 de Brasília (13:00 UTC):
+# - Garante 1 notícia verificada às 12:15 de hoje e de amanhã (lendo editais oficiais em PDF com pypdf,
+#   alertas de últimos dias e agenda de concursos abertos).
+# - Garante 1 Questão do Dia às 19:00 de hoje e de amanhã.
+# - Gera as artes (slide-1.jpg, story.jpg, slide-1.mp4) e já aprova na fila.json para o postar.yml publicar.
 
 on:
   schedule:
-    - cron: "45 13 * * *"
+    - cron: "0 13 * * *"
   workflow_dispatch:
     inputs:
       dry_run:
@@ -31,9 +32,10 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Verificar fila e abastecer slots vazios
+      - name: Instalar leitor de PDF (pypdf) e abastecer fila
         id: piloto
         run: |
+          pip install -q pypdf
           if [ "${{ github.event.inputs.dry_run }}" = "true" ]; then
             python modelo/piloto_automatico.py --dry-run
           else
