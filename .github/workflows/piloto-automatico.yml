@@ -1,0 +1,66 @@
+name: Piloto automático diário na nuvem (abastece 12h15 e 19h se faltar)
+
+# Roda todo dia às 10:45 de Brasília (13:45 UTC), mesmo com o computador desligado:
+# - Se a rotina das 10:00 (Antigravity) já abasteceu o dia, não faz nada.
+# - Se o computador estava desligado e faltar post das 12:15 ou questão das 19:00,
+#   cria automaticamente o post verificado, gera as artes/Story/Reels e aprova na fila.json.
+
+on:
+  schedule:
+    - cron: "45 13 * * *"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Apenas simular sem gravar?"
+        required: false
+        default: false
+        type: boolean
+
+permissions:
+  contents: write
+
+concurrency:
+  group: postar-instagram
+  cancel-in-progress: false
+
+jobs:
+  abastecer:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Verificar fila e abastecer slots vazios
+        id: piloto
+        run: |
+          if [ "${{ github.event.inputs.dry_run }}" = "true" ]; then
+            python modelo/piloto_automatico.py --dry-run
+          else
+            python modelo/piloto_automatico.py
+          fi
+      - name: Instalar fonte Poppins, ffmpeg e Playwright
+        if: steps.piloto.outputs.ids != ''
+        run: |
+          mkdir -p ~/.local/share/fonts
+          for p in Regular Medium SemiBold Bold ExtraBold; do
+            curl -fsSL -o ~/.local/share/fonts/Poppins-$p.ttf "https://raw.githubusercontent.com/google/fonts/main/ofl/poppins/Poppins-$p.ttf"
+          done
+          fc-cache -f >/dev/null
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
+          pip install -q playwright Pillow
+          python -m playwright install --with-deps chromium >/dev/null
+      - name: Gerar artes, Story e Reels e aprovar na fila
+        if: steps.piloto.outputs.ids != ''
+        env:
+          IDS: ${{ steps.piloto.outputs.ids }}
+        run: |
+          python modelo/gerar_posts.py $IDS
+          python modelo/atualizar_fila.py "Piloto automático na nuvem (GitHub)"
+      - name: Salvar no repositório
+        if: steps.piloto.outputs.ids != ''
+        run: |
+          git config user.name "robo-diretonaquestao"
+          git config user.email "robo-diretonaquestao@users.noreply.github.com"
+          git add modelo/conteudo.json posts fila.json
+          git diff --cached --quiet || (git commit -m "Piloto automático: ${{ steps.piloto.outputs.ids }}" && git pull --rebase && git push)

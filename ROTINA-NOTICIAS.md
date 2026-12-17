@@ -1,61 +1,43 @@
-# Rotina diária das notícias — @diretonaquestao
+# Rotina diária automática — @diretonaquestao
 
-Roda todo dia às 10h (horário de Brasília) pelo Antigravity, no computador do dono.
-Objetivo: garantir **1 notícia de concurso às 12:15 de hoje e de amanhã**, sempre atual e conferida na fonte.
-(As 19:00 são das questões do dia, que já estão na fila. Não mexer nelas.)
+Roda todo dia às 10h (horário de Brasília) pelo Antigravity no computador (com rede de segurança às 10h45 na nuvem do GitHub Actions via `modelo/piloto_automatico.py`).
+Objetivos:
+1. Garantir **1 notícia inédita de concurso às 12:15 para os próximos 3 dias (hoje, amanhã e depois de amanhã)**, sempre conferida na fonte oficial — assim, mesmo se o PC ficar desligado no fim de semana, a fila da nuvem já tem folga.
+2. Garantir que o estoque de **Questões do Dia (`19:00`)** tenha sempre **pelo menos 7 dias futuros aprovados** na `fila.json` (criando +7 questões inéditas no formato `modelo: "questao"` sempre que restarem menos de 7 dias).
 
 Pasta do projeto: `C:\Users\ADM\.gemini\antigravity\scratch\robo-diretonaquestao` (clone do GitHub, já com login).
 
 ## Passo a passo
 
 1. **Atualizar a pasta:** `git pull --rebase` na pasta do projeto.
-2. **Ver o que falta:** em `fila.json`, para HOJE e AMANHÃ, veja se existe post com `"hora": "12:15"`,
-   `status` "aprovado" e sem `publicado_em` (ou já publicado nesse dia às 12:15).
-   - Hoje só conta se agora for antes das 11:30 (depois disso, preparar só amanhã).
-   - Se os dois dias já têm notícia, pule para o passo 7 (só conferir) e termine.
+2. **Ver o que falta na `fila.json`:**
+   - **Notícias (`12:15`):** confira HOJE (só se agora for antes das 11:30), AMANHÃ e DEPOIS DE AMANHÃ. Veja quais desses dias ainda não têm post com `"hora": "12:15"`, `status: "aprovado"` (ou já publicado).
+   - **Questões (`19:00`):** conte quantos dias a partir de hoje têm post aprovado às `"19:00"` sem `publicado_em`. Se forem **menos de 7 dias**, prepare +7 questões inéditas (`Q45`, `Q46`...) para os próximos dias livres às `19:00`, alternando matérias (Português, Matemática, Raciocínio Lógico, Dir. Constitucional, Dir. Administrativo, Informática).
+   - Se os 3 dias já têm notícia às `12:15` e há 7+ dias de questões às `19:00`, pule para o passo 7 e termine.
 3. **Pesquisar notícias** (web) de concursos públicos, com prioridade para:
-   1. **RS**: prefeituras, câmaras, autarquias, institutos federais, hospitais, tribunais, Estado do RS
-      (bancas comuns: Fundatec, Legalle, Objetiva, OBJETIVA Concursos, La Salle, FAURGS, IBGP, FUNDEPS, IBFC, Cebraspe, FGV).
+   1. **RS e Região Sul (SC/PR)**: prefeituras, câmaras, guardas municipais, autarquias, institutos federais, hospitais, tribunais, Estados do RS e SC
+      (bancas comuns: Fundatec, Legalle, Objetiva, FURB, FEPESE, La Salle, FAURGS, IBGP, FUNDEPS, IBFC, Cebraspe, FGV).
    2. **Nacionais** de grande interesse (federais: PRF, PF, INSS, Receita, Banco do Brasil, Caixa, Correios, IBGE, tribunais, CNU).
-   Tipos, nesta ordem de preferência: **inscrições abertas / edital publicado**, **últimos dias** (2 dias antes do fim),
+   Tipos, nesta ordem de preferência: **inscrições abertas / edital publicado**, **últimos dias** (2 a 3 dias antes do fim),
    **concurso previsto/autorizado** (só com ato oficial), **resultado/gabarito**.
-   Boas fontes para achar: pciconcursos.com.br, sites das bancas, Diário Oficial (DOE-RS, DOU, FAMURS), site do órgão.
-4. **Conferir na fonte oficial** (edital ou Diário Oficial ou site da banca/órgão) TODOS os números:
+4. **Conferir na fonte oficial** (edital em PDF, Diário Oficial ou site da banca/órgão) TODOS os números:
    vagas, cargos, salários, datas de inscrição, taxa, data da prova, banca. Nunca inventar.
-   - Dica: baixe o PDF do edital para a pasta `.tmp/` do projeto (não vai para o GitHub) e leia o arquivo.
-     Ex. Legalle: portal.institutolegalle.org.br/edital/index/abertos → página do concurso → "Edital de Abertura".
-   - Não repetir concurso que já saiu nos últimos 20 dias (procure o órgão em `modelo/conteudo.json`),
-     a menos que seja "últimos dias" ou fato novo.
+   - Baixe o PDF do edital para `.tmp/` (usando `curl.exe -sL "<url>" -o ".tmp/edital.pdf"`) e leia o arquivo para confirmar cada número.
+   - Não repetir concurso que já saiu nos últimos 20 dias (procure o órgão em `modelo/conteudo.json`), a menos que seja "últimos dias" ou fato novo.
    - Não usar notícia com inscrição já encerrada.
-   - Alternar: se a notícia de hoje é do RS, a de amanhã pode ser nacional (e vice-versa), mas RS tem prioridade.
-5. **Escrever o post** no fim de `modelo/conteudo.json` (manter o formato: lista JSON com recuo de 1 espaço).
-   - `id`: próximo número livre de notícia (`N55`, `N56`...; olhe o maior `N` em conteudo.json E em fila.json).
-   - Copie o formato do post `N54` (modelo "noticia"). Campos:
-     `id, modelo:"noticia", data:"AAAA-MM-DD", hora:"12:15", expira_em (fim das inscrições, "AAAA-MM-DD HH:MM"),
-     titulo, materia ("Notícia • RS" ou "Notícia • Nacional"), tipo ("Inscrições abertas" / "Edital publicado" /
-     "Últimos dias" / "Concurso previsto" / "Resultado"), selo ("abertas" / "edital" / "ultimos" / "ultimo_dia" /
-     "previsto" / "resultado"), regiao ("RS" ou "BR"), orgao (MAIÚSCULAS), local ("Cidade • RS" ou "Nacional"),
-     cargo, tam_cargo (60 a 88; texto longo = menor), rotulo_salario, salario, tam_salario (≈52),
-     faixa (ex.: "MÉDIO E SUPERIOR • 40 VAGAS"), tam_faixa (≈30), banca, fonte (curta, aparece na arte),
-     fonte_fila (completa), fonte_conferida_em (data de hoje), semana (copie do último post),
-     linhas: 3 itens `[ícone, rótulo, valor]` com ícones de `cal`, `taxa`, `prova`, `vagas`, `info`, `banca`.
-   - `legenda` (regras do ESTRATEGIA.md): 1ª linha com o fato; lista curta com emojis (vagas, cargos, salários,
-     prazo, taxa, data da prova); "📰 Fonte: ..."; UM pedido (salvar / mandar para alguém / comentar a cidade);
-     "📲 Quer 10 questões grátis? Mande QUERO no nosso direct que o link chega na hora (também está na bio).";
-     5 a 6 hashtags (cidade, banca, #concursosrs ou #concursosnacionais, #concursopublico).
-   - "EDITAL PUBLICADO" só se o edital saiu; antes disso é "CONCURSO PREVISTO". "ÚLTIMOS DIAS" só se for verdade.
+5. **Escrever os posts novos** no fim de `modelo/conteudo.json` (lista JSON com recuo de 1 espaço):
+   - `id`: próximo número livre (`N58`... para notícias; `Q45`... para questões; confira o maior número em `conteudo.json` E em `fila.json`).
+   - Notícias seguem o formato de `N56`/`N57` (`modelo: "noticia"`, incluindo sempre `expira_em: "AAAA-MM-DD HH:MM"` com o fim das inscrições).
+   - Questões seguem o formato de `Q43`/`Q44` (`modelo: "questao"`, 100% inéditas e revisadas, nunca copiadas literalmente de prova protegida).
+   - Legenda segue `ESTRATEGIA.md` (fato na 1ª linha, bullets curtos com emojis, `📰 Fonte: ...`, 1 CTA de engajamento, CTA das 10 questões grátis com `QUERO` no direct e 5 a 6 hashtags).
 6. **Validar e enviar:**
    - `node -e "JSON.parse(require('fs').readFileSync('modelo/conteudo.json','utf8'))"` (não pode dar erro).
-   - `git add modelo/conteudo.json` → `git commit -m "Notícia(s) do dia: <IDs>"` → `git pull --rebase` → `git push`.
-   - O GitHub cria a arte, o story e o Reels sozinho (workflow "Criar artes dos posts novos e colocar na fila")
-     e coloca o post na fila já aprovado.
-7. **Conferir** (espere ~5 min): `git pull --rebase` e veja se `posts/<ID>/legenda.txt` existe e se o post está
-   na `fila.json` com `status: "aprovado"`. Se o workflow falhou, veja em
-   https://github.com/gabartitocerto/robo-diretonaquestao/actions e tente corrigir o conteudo.json.
-8. **Resumo final** (em português simples, para o dono): quais notícias entraram, dia/hora, fonte conferida,
-   e qualquer problema. Se não achou notícia confiável, diga isso e NÃO publique nada inventado.
+   - `git add modelo/conteudo.json` → `git commit -m "Notícia(s)/fila automática: <IDs>"` → `git pull --rebase` → `git push`.
+   - O GitHub cria a arte, o story e o Reels sozinho (workflow `Criar artes dos posts novos e colocar na fila`) e coloca o post na fila já aprovado.
+7. **Conferir** (espere ~3 a 5 min): `git pull --rebase` e veja se `posts/<ID>/legenda.txt` existe e se o post entrou em `fila.json` com `status: "aprovado"`.
+8. **Resumo final** (em português simples, para o dono): quais posts entraram, dia/hora e fonte conferida.
 
 ## Nunca
-- Nunca mexer em posts já publicados nem nas questões das 19:00.
+- Nunca mexer em posts já publicados.
 - Nunca colocar token, senha ou chave em arquivo ou mensagem.
 - Nunca mexer no site/servidor do Direto na Questão nesta rotina.
