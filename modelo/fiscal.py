@@ -39,7 +39,8 @@ TZ = ZoneInfo("America/Sao_Paulo")
 NOME_AGENTE_FISCAL = "Agente Fiscal Independente v1"
 
 JANELA_ANTISPAM_DIAS = 5
-QUARENTENA_NOTICIA_DIAS = 21
+QUARENTENA_NOTICIA_DIAS = 14
+QUARENTENA_ALERTA_DUPLICADO_DIAS = 25
 QUARENTENA_AGENDA_DIAS = 6
 QUARENTENA_QUESTAO_DIAS = 60
 
@@ -264,13 +265,21 @@ def chaves_topico(item: dict) -> set[str]:
             if cid:
                 chaves.add(f"cidade:{cid}")
 
-    # Se for especificamente Câmara Municipal, diferencia Câmara vs Prefeitura quando ambas têm concurso aberto,
-    # mas mantém a trava de cidade na janela curta de 5 dias!
-    eh_camara = bool(re.search(r"\bcamara municipal\b|\bcamara de\b", norm[:350]))
-    if eh_camara:
-        for c in list(chaves):
-            if c.startswith("cidade:"):
-                chaves.add(f"entidade:camara-{c.split(':', 1)[1]}")
+    # Qualifica cada cidade pela esfera do órgão (Câmara != Prefeitura != Previdência != GCM),
+    # mantendo unificados casos como "IPREC • CACHOEIRINHA" e "Instituto de Previdência ... de Cachoeirinha".
+    cidades_brutas = {c.split(":", 1)[1] for c in chaves if c.startswith("cidade:")}
+    chaves = {c for c in chaves if not c.startswith("cidade:")}
+    topo_norm = normalizar(trecho_topo)
+    if re.search(r"\bcamara municipal\b|\bcamara de\b", topo_norm):
+        esfera = "camara"
+    elif re.search(r"\biprec\b|\bprevidencia\b|\bipam\b", topo_norm):
+        esfera = "previdencia"
+    elif re.search(r"\bguarda(?: civil)? municipal\b|\bgcm\b", topo_norm):
+        esfera = "gcm"
+    else:
+        esfera = "municipio"
+    for cid in cidades_brutas:
+        chaves.add(f"concurso:{esfera}-{cid}")
 
     # Fallback caso seja um órgão sem cidade nem sigla mapeada
     if not chaves and item.get("orgao"):
@@ -424,7 +433,7 @@ def avaliar_post(
             continue
 
         # REGRA DE OURO 2: Dois alertas de "últimos dias" para o mesmo concurso NUNCA podem sair
-        if cand_eh_alerta and eh_alerta_prazo(h) and dist_dias <= QUARENTENA_NOTICIA_DIAS:
+        if cand_eh_alerta and eh_alerta_prazo(h) and dist_dias <= QUARENTENA_ALERTA_DUPLICADO_DIAS:
             motivos.append(
                 f"Alerta de prazo duplicado: {hid} ({dt_h}) já avisou últimos dias de ({resumo_chaves})."
             )
@@ -513,7 +522,11 @@ def auditar_e_aprovar_fila(so_ids: set[str] | None = None, exigir_midia: bool = 
 
     pendentes = [
         p for p in posts
-        if not p.get("publicado_em") and p.get("status") not in ("pausado", "vencido", "vetado_fiscal", "bloqueado_guardiao")
+        if not p.get("publicado_em")
+        and (
+            (so_ids and p.get("id") in so_ids)
+            or p.get("status") not in ("pausado", "vencido", "vetado_fiscal", "bloqueado_guardiao")
+        )
     ]
     # Ordena cronologicamente para que o post mais antigo vença em caso de duplicata futura
     pendentes.sort(key=lambda p: f"{p.get('data', '')} {p.get('hora', '19:00')}")

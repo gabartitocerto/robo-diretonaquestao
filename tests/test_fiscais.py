@@ -13,6 +13,7 @@ from __future__ import annotations
 import datetime
 import os
 import sys
+import tempfile
 import unittest
 from zoneinfo import ZoneInfo
 
@@ -26,6 +27,17 @@ TZ = ZoneInfo("America/Sao_Paulo")
 
 
 class TestFiscaisAntiSpam(unittest.TestCase):
+    def setUp(self) -> None:
+        self._orig_hist = fiscal.ARQ_HISTORICO
+        self._tmp = tempfile.NamedTemporaryFile(delete=False, suffix=".jsonl")
+        self._tmp.close()
+        fiscal.ARQ_HISTORICO = self._tmp.name
+
+    def tearDown(self) -> None:
+        fiscal.ARQ_HISTORICO = self._orig_hist
+        if os.path.exists(self._tmp.name):
+            os.remove(self._tmp.name)
+
     def test_chaves_topico_unifica_iprec_cachoeirinha(self) -> None:
         n57 = {
             "id": "N57",
@@ -46,9 +58,35 @@ class TestFiscaisAntiSpam(unittest.TestCase):
         }
         ch57 = fiscal.chaves_topico(n57)
         ch58 = fiscal.chaves_topico(n58)
-        self.assertIn("cidade:cachoeirinha", ch57)
-        self.assertIn("cidade:cachoeirinha", ch58)
+        self.assertIn("concurso:previdencia-cachoeirinha", ch57)
+        self.assertIn("concurso:previdencia-cachoeirinha", ch58)
         self.assertTrue(bool(ch57 & ch58), f"Deveriam compartilhar chave: {ch57} vs {ch58}")
+
+    def test_camara_porto_alegre_nao_colide_com_prefeitura_porto_alegre(self) -> None:
+        pref = {
+            "id": "N38",
+            "data": "2026-12-12",
+            "hora": "12:15",
+            "status": "publicado",
+            "publicado_em": "2026-12-12T12:20:00-03:00",
+            "titulo": "Residência em Porto Alegre: inscrições terminam na segunda (14/12)",
+            "orgao": "PREFEITURA DE PORTO ALEGRE",
+            "local": "Porto Alegre • RS",
+            "legenda": "ÚLTIMOS DIAS: inscrições para a Residência Técnico-Superior da Prefeitura de Porto Alegre terminam segunda!",
+        }
+        camara = {
+            "id": "N62",
+            "modelo": "noticia",
+            "data": "2026-12-23",
+            "hora": "12:15",
+            "selo": "previsto",
+            "titulo": "Câmara de Porto Alegre/RS: banca FCC definida para novo concurso em 14 cargos",
+            "orgao": "CÂMARA DE PORTO ALEGRE",
+            "local": "Porto Alegre • RS",
+            "legenda": "BANCA DEFINIDA EM PORTO ALEGRE: a Câmara Municipal de Porto Alegre oficializou a FCC como banca do novo edital!",
+        }
+        ok, motivos = fiscal.avaliar_post(camara, [pref], datetime.date(2026, 12, 23))
+        self.assertTrue(ok, f"Câmara de POA não deveria colidir com Prefeitura de POA (11d antes): {motivos}")
 
     def test_fiscal_barra_repeticao_5_dias_e_titulo_truncado(self) -> None:
         historico = [

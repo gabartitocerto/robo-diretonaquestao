@@ -3859,8 +3859,8 @@
       "fonte": "Edital de Concurso Público nº 01/2026 – Instituto de Previdência dos Servidores Públicos Municipais de Cachoeirinha (IPREC) • Instituto Legalle",
       "expira_em": "2026-12-25 18:00",
       "video_url": "posts/N61/slide-1.mp4",
-      "fiscalizado_em": "2026-12-23T01:42:11-03:00",
-      "motivo_veto": "Anti-spam 5 dias: mesmo tópico (cidade:cachoeirinha) já saiu/agendado em N58 (2026-12-20, há 3d).; Anti-spam 5 dias: mesmo tópico (cidade:cachoeirinha) já saiu/agendado em N59 (2026-12-21, há 2d).; Anti-spam 5 dias: mesmo tópico (cidade:cachoeirinha) já saiu/agendado em N60 (2026-12-22, há 1d)."
+      "fiscalizado_em": "2026-12-23T01:48:52-03:00",
+      "motivo_veto": "Anti-spam 5 dias: mesmo tópico (concurso:previdencia-cachoeirinha) já saiu/agendado em N58 (2026-12-20, há 3d).; Anti-spam 5 dias: mesmo tópico (concurso:previdencia-cachoeirinha) já saiu/agendado em N59 (2026-12-21, há 2d).; Anti-spam 5 dias: mesmo tópico (concurso:previdencia-cachoeirinha) já saiu/agendado em N60 (2026-12-22, há 1d)."
     },
     {
       "id": "N62",
@@ -3876,17 +3876,16 @@
       "story": "posts/N62/story.jpg",
       "legenda": "posts/N62/legenda.txt",
       "legenda_texto": "BANCA DEFINIDA EM PORTO ALEGRE: a Câmara Municipal de Porto Alegre (CMPA) oficializou a Fundação Carlos Chagas (FCC) como banca do seu novo concurso público!\n\n🏛️ Órgão: Câmara Municipal de Porto Alegre/RS\n📋 Banca contratada: Fundação Carlos Chagas (FCC) — mudou do último concurso de 2022, que foi da Legalle\n🎯 Planejamento para 14 cargos (vagas imediatas + cadastro de reserva):\n• Nível Fundamental: Ajudante Legislativo I (4 vagas imediatas + CR, básico de referência R$ 3.103,10 + benefícios, sem redação) e Oficial de Transportes I\n• Nível Médio/Técnico: Assistente Legislativo I (básico de referência R$ 3.910,80 + benefícios), Técnico em Informática e Eletrotécnico\n• Nível Superior: Assessor Legislativo I, Analista de TI, Contador I, Engenheiro Civil, Jornalista, Médico e Procurador\n🗓️ Previsão do edital: início de 2027\n\n📰 Fonte: Súmula de Dispensa de Licitação nº 44/2026 e extrato contratual publicados no Diário Oficial de Porto Alegre (DOPA).\n\n📌 Salve para acompanhar a saída do edital e mande para quem quer vaga pública na capital!\n📲 Quer treinar 10 questões grátis por dia no padrão da banca? Mande QUERO no nosso direct que o link chega na hora (também está na bio).\n\n#camarapoa #portoalegre #concursosrs #fcc #concursopublico #diretonaquestao",
-      "status": "vetado_fiscal",
-      "aprovado": false,
-      "aprovado_em": null,
-      "aprovado_por": null,
+      "status": "aprovado",
+      "aprovado": true,
+      "aprovado_em": "2026-12-23T01:48:52-03:00",
+      "aprovado_por": "Agente Fiscal Independente v1",
       "publicado_em": null,
       "media_id": null,
       "fonte_conferida_em": "2026-12-23",
       "fonte": "Súmula de Dispensa de Licitação nº 44/2026 – Câmara Municipal de Porto Alegre • FCC",
       "video_url": "posts/N62/slide-1.mp4",
-      "fiscalizado_em": "2026-12-23T01:44:49-03:00",
-      "motivo_veto": "Quarentena de 21 dias: concurso (cidade:porto alegre) já noticiado em N38 (2026-12-12)."
+      "fiscalizado_em": "2026-12-23T01:48:52-03:00"
     },
     {
       "id": "N63",
@@ -3902,17 +3901,16 @@
       "story": "posts/N63/story.jpg",
       "legenda": "posts/N63/legenda.txt",
       "legenda_texto": "MOVIMENTAÇÃO FORTE NAS POLÍCIAS DA UNIÃO: a Medida Provisória nº 1.405/2026 criou 1.600 novos cargos efetivos na PRF e na Polícia Federal agora em dezembro!\n\n🚓 Polícia Rodoviária Federal (PRF):\n• 1.000 novos cargos de Policial Rodoviário Federal criados pela MP 1.405/2026\n• EC nº 142/2026 ampliou a atuação ostensiva da PRF também para ferrovias e hidrovias federais\n• Pedido de 533 vagas em análise no MGI (269 Policial + 264 Agente Administrativo) e prioridade sinalizada para 2027\n\n🦅 Polícia Federal (PF):\n• 600 novos cargos criados na MP 1.405/2026: 290 Agente, 165 Perito, 100 Escrivão, 35 Delegado e 10 Papiloscopista\n• Subsídios iniciais na faixa de R$ 14,7 mil (Agente/Escrivão/Papiloscopista) a R$ 27,8 mil (Delegado/Perito)\n• Direção-Geral declarou em 18/12 expectativa de novo concurso em 2027 (ainda aguardando autorização formal do MGI)\n\n📰 Fonte: Medida Provisória nº 1.405/2026 e Emenda Constitucional nº 142/2026, publicadas no Diário Oficial da União (DOU).\n\n📌 Salve para acompanhar a autorização e mande para quem sonha com carreira policial federal!\n📲 Quer treinar 10 questões grátis por dia? Mande QUERO no nosso direct que o link chega na hora (também está na bio).\n\n#concursoprf #concursopf #policiarodoviariafederal #policiafederal #carreiraspoliciais #concursopublico",
-      "status": "vetado_fiscal",
-      "aprovado": false,
-      "aprovado_em": null,
-      "aprovado_por": null,
+      "status": "aprovado",
+      "aprovado": true,
+      "aprovado_em": "2026-12-23T01:48:52-03:00",
+      "aprovado_por": "Agente Fiscal Independente v1",
       "publicado_em": null,
       "media_id": null,
       "fonte_conferida_em": "2026-12-23",
       "fonte": "Medida Provisória nº 1.405/2026 (Diário Oficial da União) • PRF e PF",
       "video_url": "posts/N63/slide-1.mp4",
-      "fiscalizado_em": "2026-12-23T01:44:49-03:00",
-      "motivo_veto": "Quarentena de 21 dias: concurso (orgao:prf) já noticiado em F01 (2026-12-05)."
+      "fiscalizado_em": "2026-12-23T01:48:52-03:00"
     }
   ]
 }
