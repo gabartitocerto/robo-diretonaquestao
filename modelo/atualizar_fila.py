@@ -52,7 +52,7 @@ def main():
             "story": f"{pasta}/story.jpg",
             "legenda": f"{pasta}/legenda.txt",
             "legenda_texto": n["legenda"].strip(),
-            "status": "aprovado" if quem else "aguardando aprovação",
+            "status": "aprovado" if quem else "aguardando_fiscal",
             "aprovado": bool(quem),
             "aprovado_em": agora if quem else None,
             "aprovado_por": quem or None,

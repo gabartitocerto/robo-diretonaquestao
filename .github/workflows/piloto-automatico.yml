@@ -32,10 +32,11 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Instalar leitor de PDF (pypdf) e abastecer fila
+      - name: Rodar testes dos fiscais e abastecer candidatos
         id: piloto
         run: |
           pip install -q pypdf
+          python -m unittest discover -s tests -v
           if [ "${{ github.event.inputs.dry_run }}" = "true" ]; then
             python modelo/piloto_automatico.py --dry-run
           else
@@ -52,17 +53,21 @@ jobs:
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
           pip install -q playwright Pillow
           python -m playwright install --with-deps chromium >/dev/null
-      - name: Gerar artes, Story e Reels e aprovar na fila
+      - name: Gerar artes, Story e Reels (sem autoaprovação)
         if: steps.piloto.outputs.ids != ''
         env:
           IDS: ${{ steps.piloto.outputs.ids }}
         run: |
           python modelo/gerar_posts.py $IDS
-          python modelo/atualizar_fila.py "Piloto automático na nuvem (GitHub)"
+          python modelo/atualizar_fila.py
+      - name: Agente Fiscal Independente (audita fila, mídias e anti-repetição)
+        if: steps.piloto.outputs.ids != ''
+        run: |
+          python modelo/fiscal.py
       - name: Salvar no repositório
         if: steps.piloto.outputs.ids != ''
         run: |
           git config user.name "robo-diretonaquestao"
           git config user.email "robo-diretonaquestao@users.noreply.github.com"
-          git add modelo/conteudo.json posts fila.json
-          git diff --cached --quiet || (git commit -m "Piloto automático: ${{ steps.piloto.outputs.ids }}" && git pull --rebase && git push)
+          git add modelo/conteudo.json posts fila.json auditoria
+          git diff --cached --quiet || (git commit -m "Piloto + Fiscal: ${{ steps.piloto.outputs.ids }}" && git pull --rebase && git push)

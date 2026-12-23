@@ -46,10 +46,10 @@ jobs:
           MODO: ${{ github.event.inputs.modo || 'postar' }}
           POST_ID: ${{ github.event.inputs.post_id || '' }}
         run: python postar.py
-      - name: Salvar comprovante na fila.json
+      - name: Salvar comprovante e logs do Guardião na fila.json
         if: always()
         run: |
           git config user.name "robo-diretonaquestao"
           git config user.email "robo-diretonaquestao@users.noreply.github.com"
-          git add fila.json
-          git diff --cached --quiet || (git commit -m "Robô: fila atualizada" && git push)
+          git add fila.json auditoria
+          git diff --cached --quiet || (git commit -m "Robô: fila atualizada" && git pull --rebase && git push)

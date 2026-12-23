@@ -1,18 +1,20 @@
-# Piloto automático 100% na nuvem (GitHub Actions) — @diretonaquestao
+# Robô na Nuvem + Fiscais Anti-Spam — @diretonaquestao
 
-Todo o robô do Instagram roda **100% nos servidores do GitHub**, sem depender de nenhum computador ligado:
+Todo o robô do Instagram roda **100% nos servidores do GitHub**, com **2 agentes independentes de fiscalização** para nunca repetir o mesmo concurso em dias seguidos:
 
-1. **`.github/workflows/piloto-automatico.yml` (`modelo/piloto_automatico.py`) — Todo dia às 10:00 (Brasília):**
-   - Confere os slots das **12:15** (Notícia) e das **19:00** (Questão do Dia) de **hoje e de amanhã** na `fila.json`.
-   - Quando falta notícia das `12:15`, abastece automaticamente:
-     1. Alerta de **ÚLTIMOS DIAS / ÚLTIMO DIA** de concursos abertos que estão encerrando em 0 a 3 dias;
-     2. Descoberta automática de novos **Concursos Públicos abertos** (prioridade RS e SC) direto nos portais oficiais da **Objetiva Concursos** (`concursos.objetivas.com.br`) e do **Instituto Legalle** (`portal.institutolegalle.org.br`), baixando e lendo o **PDF oficial do Edital de Abertura** (`pypdf`) para extrair salários, escolaridade, prazo, taxa e data da prova;
-     3. **Agenda da Semana** com os concursos abertos conferidos.
-   - Quando falta Questão do Dia das `19:00` (após terminar o lote atual), abastece automaticamente com questões inéditas comentadas.
-   - Gera as artes (`slide-1.jpg`, `slide-2.jpg`, `story.jpg` e `slide-1.mp4`) via `modelo/gerar_posts.py` e aprova na `fila.json` via `modelo/atualizar_fila.py`.
+1. **Gerador Diário (`modelo/piloto_automatico.py` — todo dia às 10:00 de Brasília):**
+   - Busca concursos públicos inéditos do **Rio Grande do Sul, Região Sul e Nacionais** na **Objetiva Concursos** (lendo PDF oficial), **Instituto Legalle** (lendo PDF oficial) e **PCI Concursos (RS/Sul + Nacional)**, alternando notícias estaduais/municipais do RS com grandes concursos nacionais.
+   - Gera candidatos **sem autoaprovação** (`status: "aguardando_fiscal"`, `aprovado: false`).
 
-2. **`.github/workflows/novos-posts.yml` — Sempre que alguém salvar post manual em `modelo/conteudo.json`:**
-   - Gera as artes, Story e Reels e coloca aprovado na `fila.json`.
+2. **Agente 1 — Fiscal Independente da Fila (`modelo/fiscal.py`):**
+   - Roda em etapa separada após a geração das artes (`slide-1.jpg`, `story.jpg`, `slide-1.mp4`) e dos testes automatizados (`tests/test_fiscais.py`).
+   - Audita sintaxe de todo o código Python e varre o repositório contra exposição acidental de tokens.
+   - Extrai a **identidade canônica** de cada concurso (URL do edital, cidade/UF e sigla/órgão) e aplica:
+     - **Janela anti-spam de 5 dias:** o mesmo concurso/cidade/órgão nunca pode sair duas vezes em menos de 5 dias (nem como *"Últimos dias"*);
+     - **Quarentena de 21 dias:** notícia normal do mesmo concurso não repete em 21 dias, e alerta de *"Últimos dias"* só sai **1 única vez** por concurso;
+     - **Controle de qualidade:** veta títulos/órgãos cortados em preposição (ex.: *"Instituto de Previdência dos:"*), questões malformadas ou mídias ausentes.
+   - Registra cada aprovação ou veto em `auditoria/historico.jsonl`.
 
-3. **`.github/workflows/postar.yml` (`postar.py`) — A cada 15 min (e a cada 5 min nos horários das 12:15 e 19:00):**
-   - Publica automaticamente no Instagram `@diretonaquestao` (Feed/Reels + Story) quando chega a data e hora de cada post aprovado na `fila.json`.
+3. **Agente 2 — Guardião Anti-Spam na Porta do Instagram (`modelo/guardiao.py` + `postar.py`):**
+   - Roda segundos antes de enviar qualquer post para a API da Meta.
+   - Bloqueia qualquer post autoaprovado sem carimbo do Fiscal, revalida os últimos 5 dias da `fila.json` e **consulta ao vivo as últimas postagens reais do `@diretonaquestao` na Graph API do Instagram** para impedir repetição mesmo de assuntos postados manualmente pelo celular.

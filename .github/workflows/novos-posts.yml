@@ -65,17 +65,22 @@ jobs:
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
           pip install -q playwright Pillow
           python -m playwright install --with-deps chromium >/dev/null
-      - name: Criar as artes e colocar na fila
+      - name: Criar as artes e registrar como pendente do Fiscal
         if: steps.ids.outputs.ids != ''
         env:
           IDS: ${{ steps.ids.outputs.ids }}
         run: |
+          python -m unittest discover -s tests -v
           python modelo/gerar_posts.py $IDS
-          python modelo/atualizar_fila.py "Rotina automática diária (Antigravity)"
+          python modelo/atualizar_fila.py
+      - name: Agente Fiscal Independente (audita e aprova somente posts válidos)
+        if: steps.ids.outputs.ids != ''
+        run: |
+          python modelo/fiscal.py
       - name: Salvar no repositório
         if: steps.ids.outputs.ids != ''
         run: |
           git config user.name "robo-diretonaquestao"
           git config user.email "robo-diretonaquestao@users.noreply.github.com"
-          git add posts fila.json
-          git diff --cached --quiet || (git commit -m "Posts novos com arte: ${{ steps.ids.outputs.ids }}" && git pull --rebase && git push)
+          git add posts fila.json auditoria
+          git diff --cached --quiet || (git commit -m "Posts auditados pelo Fiscal: ${{ steps.ids.outputs.ids }}" && git pull --rebase && git push)

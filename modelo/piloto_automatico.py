@@ -30,6 +30,11 @@ except Exception:
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
 RAIZ = os.path.dirname(AQUI)
+if RAIZ not in sys.path:
+    sys.path.insert(0, RAIZ)
+
+from modelo import fiscal
+
 ARQ_CONTEUDO = os.path.join(AQUI, "conteudo.json")
 ARQ_FILA = os.path.join(RAIZ, "fila.json")
 TZ = ZoneInfo("America/Sao_Paulo")
@@ -174,19 +179,82 @@ def extrair_dados_pdf_edital(pdf_bytes: bytes, ano_min: int = 2026) -> dict | No
     }
 
 
-def orgao_recente_no_conteudo(cidade_norm: str, conteudo: list[dict], ref_date: datetime.date) -> bool:
+def encurtar_sem_preposicao(texto: str, limite: int = 36) -> str:
+    t = re.sub(r"\s+", " ", texto).strip()
+    if len(t) <= limite:
+        return t
+    palavras = t.split()
+    out = []
+    for p in palavras:
+        cand = " ".join(out + [p])
+        if len(cand) > limite:
+            break
+        out.append(p)
+    while out and fiscal.PREPOSICOES_FINAIS_TRUNCADAS.search(out[-1]):
+        out.pop()
+    return " ".join(out) if out else t[:limite].strip()
+
+
+def formatar_entidade_limpa(entidade: str, uf: str = "RS") -> tuple[str, str]:
+    """Extrai (orgao_arte_ate_36_chars, nome_curto_titulo) sem cortar palavras no meio."""
+    limpo = re.sub(r"\s+", " ", entidade).strip()
+    # Caso "SIGLA - Nome por extenso..."
+    m_sigla = re.match(r"^([A-ZÀ-Ú0-9/\-]{2,12})\s+-\s+(.+)$", limpo)
+    sigla = m_sigla.group(1).strip() if m_sigla else ""
+    resto = m_sigla.group(2).strip() if m_sigla else limpo
+
+    # Tenta achar cidade no final ("... de Cachoeirinha", "... de São Leopoldo")
+    m_cid = re.search(
+        r"\b(?:[Mm]unic[íi]pio|[Pp]refeitura(?: [Mm]unicipal)?|[Cc][âa]mara(?: [Mm]unicipal)?(?: de [Vv]ereadores)?|"
+        r"[Pp]revid[êe]ncia[^,]{0,65}?|[Ss]ervidores[^,]{0,45}?|[Ss]a[úu]de|[Hh]ospitalar[^,]{0,45}?|"
+        r"[Aa]utarquia[^,]{0,35}?|[Gg]uarda[^,]{0,25}?)\s+de\s+"
+        r"([A-ZÀ-Ú][A-Za-zÀ-ú'\-]+(?:\s+(?:de|da|do|das|dos|e)?\s*[A-ZÀ-Ú][A-Za-zÀ-ú'\-]+){0,3})$",
+        limpo,
+    )
+    cidade = m_cid.group(1).strip() if m_cid else ""
+
+    norm = fiscal.normalizar(limpo)
+    if "municipio de " in norm or "prefeitura" in norm:
+        cid = cidade or re.sub(r"(?i)^.*?(?:munic[íi]pio|prefeitura(?: municipal)?)\s+de\s+", "", limpo).strip()
+        orgao = encurtar_sem_preposicao(f"PREFEITURA DE {cid.upper()}", 36)
+        return orgao, f"{cid}/{uf}" if uf and uf != "BR" else cid
+    if "camara" in norm:
+        cid = cidade or re.sub(r"(?i)^.*?c[âa]mara(?: municipal)?(?: de vereadores)?\s+de\s+", "", limpo).strip()
+        orgao = encurtar_sem_preposicao(f"CÂMARA DE {cid.upper()}", 36)
+        return orgao, f"Câmara de {cid}/{uf}" if uf and uf != "BR" else f"Câmara de {cid}"
+    if "previdencia" in norm and cidade:
+        rot = f"{sigla.upper()} • {cidade.upper()}" if sigla else f"PREVIDÊNCIA DE {cidade.upper()}"
+        curto = f"{sigla.upper()} {cidade}/{uf}" if sigla else f"Previdência de {cidade}/{uf}"
+        return encurtar_sem_preposicao(rot, 36), curto
+    if sigla and cidade:
+        return encurtar_sem_preposicao(f"{sigla.upper()} • {cidade.upper()}", 36), f"{sigla} de {cidade}/{uf}"
+    if sigla:
+        sig_base = sigla.split("/")[0]
+        return encurtar_sem_preposicao(f"{sigla.upper()} • {uf}", 36), f"{sig_base}/{uf}" if uf != "BR" else sig_base
+    if cidade:
+        return encurtar_sem_preposicao(f"{resto.split()[0].upper()} DE {cidade.upper()}", 36), f"{cidade}/{uf}"
+
+    orgao_fb = encurtar_sem_preposicao(limpo.upper(), 36)
+    curto_fb = encurtar_sem_preposicao(limpo, 28)
+    return orgao_fb, curto_fb
+
+
+def historico_para_fiscal(conteudo: list[dict], fila_posts: list[dict], novos_rodada: list[dict]) -> list[dict]:
+    por_id = {n["id"]: n for n in conteudo if n.get("id")}
+    hist: list[dict] = []
+    vistos = set()
+    for p in fila_posts:
+        pid = p.get("id")
+        if pid:
+            vistos.add(pid)
+        hist.append({**por_id.get(pid, {}), **p})
     for n in conteudo:
-        dt_s = n.get("data", "")
-        try:
-            d = datetime.date.fromisoformat(dt_s)
-            if (ref_date - d).days > 25:
-                continue
-        except ValueError:
-            pass
-        alvo = normalizar(f"{n.get('orgao', '')} {n.get('local', '')} {n.get('titulo', '')}")
-        if cidade_norm and cidade_norm in alvo:
-            return True
-    return False
+        pid = n.get("id")
+        if pid and pid not in vistos:
+            hist.append({**n, "status": "aprovado"})
+    for nv in novos_rodada:
+        hist.append({**nv, "status": "em_lote"})
+    return hist
 
 
 def descobrir_edital_objetiva(
@@ -194,6 +262,7 @@ def descobrir_edital_objetiva(
     agora: datetime.datetime,
     conteudo: list[dict],
     fila_posts: list[dict],
+    historico: list[dict],
 ) -> dict | None:
     """Busca Concursos Públicos abertos no portal oficial da Objetiva Concursos (priorizando RS e SC)."""
     if PdfReader is None:
@@ -226,7 +295,11 @@ def descobrir_edital_objetiva(
     achados.sort(key=lambda x: x[0])
 
     for _, cid, cidade, uf, entidade_tipo, edital_nome in achados:
-        if orgao_recente_no_conteudo(normalizar(cidade), conteudo, data_post):
+        if fiscal.avaliar_post(
+            {"titulo": f"{cidade}/{uf}: concurso aberto", "local": f"{cidade} • {uf}", "legenda": f"Concurso em {cidade}/{uf} " + "x" * 80},
+            historico,
+            data_post,
+        )[0] is False:
             continue
         try:
             det_html = http_bytes(f"https://concursos.objetivas.com.br/informacoes/{cid}/").decode("utf-8", errors="ignore")
@@ -294,7 +367,7 @@ def descobrir_edital_objetiva(
             f"#concursos{uf.lower()} #objetivaconcursos #concursoprefeitura #concursopublico #inscricoesabertas"
         )
 
-        return {
+        candidato = {
             "id": novo_id,
             "modelo": "noticia",
             "data": data_post.isoformat(),
@@ -305,7 +378,7 @@ def descobrir_edital_objetiva(
             "tipo": "Inscrições abertas",
             "selo": "abertas",
             "regiao": regiao,
-            "orgao": orgao_upper[:36],
+            "orgao": encurtar_sem_preposicao(orgao_upper, 36),
             "local": f"{cidade} • {uf}",
             "cargo": cargo_txt,
             "tam_cargo": 68 if len(cargo_txt) <= 24 else 58,
@@ -327,6 +400,8 @@ def descobrir_edital_objetiva(
             "semana": "9",
             "legenda": legenda,
         }
+        if fiscal.avaliar_post(candidato, historico, data_post)[0]:
+            return candidato
     return None
 
 
@@ -335,6 +410,7 @@ def descobrir_edital_legalle(
     agora: datetime.datetime,
     conteudo: list[dict],
     fila_posts: list[dict],
+    historico: list[dict],
 ) -> dict | None:
     """Busca Concursos Públicos abertos no portal oficial do Instituto Legalle."""
     if PdfReader is None:
@@ -365,8 +441,14 @@ def descobrir_edital_legalle(
         if fim_dt <= agora or fim_dt.date() <= data_post:
             continue
 
-        chave_ent = normalizar(entidade.replace("Município de", "").strip())
-        if orgao_recente_no_conteudo(chave_ent, conteudo, data_post):
+        orgao_upper, nome_curto = formatar_entidade_limpa(entidade, "RS")
+        previa = {
+            "titulo": f"{nome_curto}: concurso aberto",
+            "orgao": orgao_upper,
+            "local": f"{nome_curto.split('/')[0]} • RS",
+            "legenda": f"INSCRIÇÕES ABERTAS: {entidade} portal.institutolegalle.org.br/edital/ver/{vid} " + ("x" * 60),
+        }
+        if not fiscal.avaliar_post(previa, historico, data_post)[0]:
             continue
 
         try:
@@ -388,9 +470,8 @@ def descobrir_edital_legalle(
             continue
 
         novo_id = prox_id("N", conteudo, fila_posts)
-        cidade = entidade.replace("Município de", "").strip()
-        orgao_upper = f"PREFEITURA DE {cidade.upper()}" if "Município de" in entidade else entidade.upper()[:36]
         niveis_txt = ", ".join(info["niveis"])
+        local_curto = nome_curto.split("/")[0].replace("Câmara de ", "").strip()
 
         legenda = (
             f"INSCRIÇÕES ABERTAS: {entidade} abriu concurso público organizado pelo Instituto Legalle!\n\n"
@@ -406,19 +487,19 @@ def descobrir_edital_legalle(
             "#concursosrs #legalle #concursopublico #inscricoesabertas #diretonaquestao"
         )
 
-        return {
+        candidato = {
             "id": novo_id,
             "modelo": "noticia",
             "data": data_post.isoformat(),
             "hora": "12:15",
             "expira_em": fim_dt.strftime("%Y-%m-%d %H:%M"),
-            "titulo": f"{cidade[:28]}: concurso aberto com salários de {info['salario']}",
+            "titulo": f"{nome_curto}: concurso aberto com salários de {info['salario']}",
             "materia": "Notícia • RS",
             "tipo": "Inscrições abertas",
             "selo": "abertas",
             "regiao": "RS",
-            "orgao": orgao_upper[:36],
-            "local": f"{cidade[:28]} • Sul",
+            "orgao": orgao_upper,
+            "local": f"{local_curto} • RS",
             "cargo": "Vários cargos no edital",
             "tam_cargo": 64,
             "rotulo_salario": info["rotulo_salario"],
@@ -439,6 +520,213 @@ def descobrir_edital_legalle(
             "semana": "9",
             "legenda": legenda,
         }
+        if fiscal.avaliar_post(candidato, historico, data_post)[0]:
+            return candidato
+    return None
+
+
+BANCAS_PCI = [
+    ("Fundatec", r"\bfundatec\b"),
+    ("FCC", r"\bfunda[çc][ãa]o carlos chagas\b|\bfcc\b"),
+    ("FGV", r"\bfunda[çc][ãa]o getulio vargas\b|\bfgv\b"),
+    ("Cebraspe", r"\bcebraspe\b|\bcespe\b"),
+    ("Legalle", r"\blegalle\b"),
+    ("Objetiva", r"\bobjetiva concursos\b"),
+    ("FURB", r"\bfurb\b"),
+    ("Vunesp", r"\bvunesp\b"),
+    ("Cesgranrio", r"\bcesgranrio\b"),
+    ("IBADE", r"\bibade\b"),
+    ("IBFC", r"\bibfc\b"),
+    ("AOCP", r"\baocp\b"),
+    ("FAFIPA", r"\bfafipa\b"),
+    ("Quadrix", r"\bquadrix\b"),
+]
+
+
+def descobrir_edital_pci(
+    data_post: datetime.date,
+    agora: datetime.datetime,
+    conteudo: list[dict],
+    fila_posts: list[dict],
+    historico: list[dict],
+    preferir_nacional: bool = False,
+) -> dict | None:
+    """Descobre concursos públicos abertos no RS, Nacional e Sul (SC/PR) via PCI Concursos."""
+    fontes = [
+        ("BR", "https://www.pciconcursos.com.br/concursos/nacional/"),
+        ("SUL", "https://www.pciconcursos.com.br/concursos/sul/"),
+    ]
+    if not preferir_nacional:
+        fontes.reverse()
+
+    opcoes: list[tuple[int, str, str, str, str, str, str]] = []
+    for escopo, url_lista in fontes:
+        try:
+            html = http_bytes(url_lista, timeout=20).decode("utf-8", errors="ignore")
+        except Exception as exc:
+            print(f"[piloto] Aviso ao ler PCI ({escopo}):", exc)
+            continue
+
+        for bloco in html.split('<div class="ca"')[1:]:
+            m_link = re.search(r'href="(https://www\.pciconcursos\.com\.br/noticias/[^"]+)"[^>]*title="([^"]+)"[^>]*>([^<]+)</a>', bloco)
+            m_uf = re.search(r'<div class="cc">([^<]*)</div>', bloco)
+            m_cd = re.search(r'<div class="cd">([\s\S]*?)</div>', bloco)
+            m_ce = re.search(r'<div class="ce">([\s\S]*?)</div>', bloco)
+            if not (m_link and m_cd and m_ce):
+                continue
+
+            link_not, tit_not, nome_orgao = m_link.group(1), html_mod.unescape(m_link.group(2)).strip(), html_mod.unescape(m_link.group(3)).strip()
+            uf = html_mod.unescape(m_uf.group(1) if m_uf else "").replace("\xa0", "").strip().upper() or "BR"
+            if escopo == "SUL" and uf not in ("RS", "SC", "PR"):
+                continue
+
+            tnorm = normalizar(tit_not + " " + nome_orgao)
+            # Filtra seleções irrelevantes para o público principal
+            if any(p in tnorm for p in ("jovem aprendiz", "estagio", "estagiario", "professor visitante", "professor substituto")):
+                continue
+            eh_concurso_efetivo = "concurso" in tnorm
+
+            m_prazo = re.search(r"(\d{2}/\d{2}/202\d)", m_ce.group(1))
+            if not m_prazo:
+                continue
+            fim_br = m_prazo.group(1)
+            fim_dt = datetime.datetime.strptime(f"{fim_br} 23:59", "%d/%m/%Y %H:%M").replace(tzinfo=TZ)
+            if fim_dt <= agora or (fim_dt.date() - data_post).days < 2:
+                continue
+
+            cd_partes = [html_mod.unescape(re.sub(r"<[^>]+>", "", x)).strip() for x in m_cd.group(1).split("<br>")]
+            cd_partes = [x for x in cd_partes if x]
+            vagas_sal = cd_partes[0] if cd_partes else ""
+            m_sal = re.search(r"R\$\s*(\d{1,2}\.\d{3},\d{2}|\d{3,4},\d{2})", vagas_sal)
+            if not m_sal:
+                continue
+
+            # Ordem de prioridade: RS Concurso Efetivo (0) / Nacional Efetivo (0 ou 1) / RS Seletivo grande (2) / SC-PR Efetivo (3)
+            if preferir_nacional and uf == "BR" and eh_concurso_efetivo:
+                prio = 0
+            elif uf == "RS" and eh_concurso_efetivo:
+                prio = 1
+            elif uf == "BR" and eh_concurso_efetivo:
+                prio = 2
+            elif uf == "RS":
+                prio = 3
+            elif uf in ("SC", "PR") and eh_concurso_efetivo:
+                prio = 4
+            else:
+                continue
+
+            opcoes.append((prio, uf, link_not, tit_not, nome_orgao, m_cd.group(1), fim_br))
+
+    opcoes.sort(key=lambda x: x[0])
+
+    for _, uf, link_not, tit_not, nome_orgao, cd_raw, fim_br in opcoes[:24]:
+        orgao_upper, nome_curto = formatar_entidade_limpa(nome_orgao, uf)
+        previa = {
+            "titulo": f"{nome_curto}: {tit_not[:40]}",
+            "orgao": orgao_upper,
+            "local": f"{nome_curto.split('/')[0]} • {uf}",
+            "legenda": f"{tit_not} {link_not} " + ("x" * 80),
+        }
+        if not fiscal.avaliar_post(previa, historico, data_post)[0]:
+            continue
+
+        try:
+            art_html = http_bytes(link_not, timeout=20).decode("utf-8", errors="ignore")
+        except Exception:
+            continue
+        art_txt = html_mod.unescape(re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", art_html)))
+
+        cd_partes = [html_mod.unescape(re.sub(r"<[^>]+>", "", x)).strip() for x in cd_raw.split("<br>")]
+        cd_partes = [x for x in cd_partes if x]
+        vagas_sal = cd_partes[0] if cd_partes else ""
+        cargo_card = cd_partes[1] if len(cd_partes) >= 2 else "Vários cargos no edital"
+        nivel_card = cd_partes[2].upper() if len(cd_partes) >= 3 else "CONFIRA NO EDITAL"
+
+        m_sal = re.search(r"R\$\s*(\d{1,2}\.\d{3},\d{2}|\d{3,4},\d{2})", vagas_sal)
+        val_sal = parse_brl(m_sal.group(1)) if m_sal else None
+        if not val_sal or val_sal < 1400:
+            continue
+        sal_str = f"até {fmt_brl_exato(val_sal)}" if "até" in vagas_sal.lower() else fmt_brl_exato(val_sal)
+        tam_sal = 56 if len(sal_str) > 12 else 68
+
+        m_vagas = re.search(r"(\d+(?:\.\d+)?)\s*vagas?", vagas_sal, flags=re.IGNORECASE)
+        vagas_txt = f"{m_vagas.group(1)} vagas" if m_vagas else "Vagas + CR"
+
+        banca_nome = "Comissão / Edital"
+        for b_rot, b_pat in BANCAS_PCI:
+            if re.search(b_pat, art_txt, flags=re.IGNORECASE):
+                banca_nome = b_rot
+                break
+
+        taxa_str = "conforme edital"
+        m_tx = re.search(r"taxa[^.]{0,90}?(R\$\s*\d{2,3},\d{2}(?:\s*(?:a|ou|e)\s*R\$\s*\d{2,3},\d{2})?)", art_txt, flags=re.IGNORECASE)
+        if m_tx:
+            taxa_str = m_tx.group(1).strip()
+
+        prova_str = "cronograma no edital"
+        m_pv = re.search(r"prova[^.]{0,90}?(\d{1,2}\s+de\s+[a-zç]+\s+de\s+202[6-8]|\d{2}/\d{2}/202[6-8])", art_txt, flags=re.IGNORECASE)
+        if m_pv:
+            prova_str = m_pv.group(1).strip()
+
+        novo_id = prox_id("N", conteudo, fila_posts)
+        fim_dt = datetime.datetime.strptime(f"{fim_br} 23:59", "%d/%m/%Y %H:%M").replace(tzinfo=TZ)
+        regiao = uf if uf in ("RS", "SC", "PR") else "BR"
+        materia = f"Notícia • {uf}" if uf in ("RS", "SC", "PR") else "Notícia • Nacional"
+        local_esq = nome_curto.split("/")[0].replace("Câmara de ", "").strip()
+        local_arte = f"{local_esq} • {uf}" if uf != "BR" else "Brasil • Nacional"
+        cargo_arte = encurtar_sem_preposicao(f"{vagas_txt} • {cargo_card}" if cargo_card != "Vários cargos" else f"{vagas_txt} no edital", 32)
+        slug_pci = link_not.rstrip("/").rsplit("/", 1)[-1]
+
+        legenda = (
+            f"INSCRIÇÕES ABERTAS: {tit_not}!\n\n"
+            f"🏛️ Órgão: {nome_orgao}\n"
+            f"🎯 Oportunidades: {vagas_txt} ({cargo_card})\n"
+            f"🎓 Escolaridade: {nivel_card.title()}\n"
+            f"💰 Remuneração: {sal_str}\n"
+            f"🗓️ Inscrições: até {fim_br}\n"
+            f"💳 Taxa: {taxa_str}\n"
+            f"📝 Prova prevista: {prova_str}\n\n"
+            f"📰 Fonte: Edital oficial divulgado pela organizadora ({banca_nome}) — resumo em pciconcursos.com.br/noticias/{slug_pci}. Confira sempre o edital completo antes de se inscrever.\n\n"
+            f"📌 Salve para não perder o prazo e mande para quem estuda para concursos!\n"
+            "📲 Quer 10 questões grátis? Mande QUERO no nosso direct que o link chega na hora (também está na bio).\n\n"
+            f"#concursos{uf.lower() if uf != 'BR' else 'publicos'} #concursopublico #editalaberto #diretonaquestao"
+        )
+
+        candidato = {
+            "id": novo_id,
+            "modelo": "noticia",
+            "data": data_post.isoformat(),
+            "hora": "12:15",
+            "expira_em": fim_dt.strftime("%Y-%m-%d %H:%M"),
+            "titulo": f"{nome_curto}: {vagas_txt} com salários de {sal_str}",
+            "materia": materia,
+            "tipo": "Inscrições abertas",
+            "selo": "abertas",
+            "regiao": regiao,
+            "orgao": orgao_upper,
+            "local": local_arte,
+            "cargo": cargo_arte,
+            "tam_cargo": 64 if len(cargo_arte) <= 22 else 54,
+            "rotulo_salario": "Remuneração<br>no edital",
+            "salario": sal_str,
+            "tam_salario": tam_sal,
+            "faixa": f"NÍVEL {nivel_card[:36]} • EDITAL ABERTO"[:52],
+            "tam_faixa": 28,
+            "tam_linha": 34,
+            "linhas": [
+                ["cal", "Inscrições", f"até {fim_br}"],
+                ["taxa", "Taxa de inscrição", taxa_str[:34]],
+                ["prova", "Prova objetiva", prova_str[:34]],
+            ],
+            "banca": banca_nome,
+            "fonte": "Edital oficial (pciconcursos.com.br)",
+            "fonte_fila": f"{tit_not} • {banca_nome}",
+            "fonte_conferida_em": datetime.datetime.now(TZ).date().isoformat(),
+            "semana": "9",
+            "legenda": legenda,
+        }
+        if fiscal.avaliar_post(candidato, historico, data_post)[0]:
+            return candidato
     return None
 
 
@@ -888,26 +1176,20 @@ def tentar_alerta_ultimos_dias(
     agora: datetime.datetime,
     conteudo: list[dict],
     fila_posts: list[dict],
+    historico: list[dict],
 ) -> dict | None:
-    ja_teve_ultimos = set()
-    for n in conteudo:
-        if n.get("selo") in ("ultimos", "ultimo_dia") and n.get("orgao"):
-            try:
-                d = datetime.date.fromisoformat(n.get("data", ""))
-                if abs((data_post - d).days) <= 10:
-                    ja_teve_ultimos.add(n["orgao"])
-            except ValueError:
-                pass
-
     candidatos = []
-    vistos = set()
+    vistos_chaves: list[set[str]] = []
     for n in reversed(conteudo):
         if n.get("modelo") != "noticia" or not n.get("orgao") or not n.get("expira_em"):
             continue
-        org = n["orgao"]
-        if org in vistos or org in ja_teve_ultimos:
+        # Ignora posts antigos com nome truncado
+        if fiscal.verificar_texto_truncado(n):
             continue
-        vistos.add(org)
+        ch_n = fiscal.chaves_topico(n)
+        if any(ch_n & v for v in vistos_chaves):
+            continue
+        vistos_chaves.append(ch_n)
         exp_dt = parse_expira(n.get("expira_em"))
         if not exp_dt or exp_dt <= agora or exp_dt.date() < data_post:
             continue
@@ -919,55 +1201,59 @@ def tentar_alerta_ultimos_dias(
         return None
 
     candidatos.sort(key=lambda x: x[0])
-    dias_rest, exp_dt, base = candidatos[0]
     novo_id = prox_id("N", conteudo, fila_posts)
-    dia_sem = DIAS_SEMANA[exp_dt.weekday()]
-    data_br = exp_dt.strftime("%d/%m")
-    hora_br = exp_dt.strftime("%Hh%M").replace("h00", "h")
 
-    eh_dia_final = dias_rest == 0
-    selo = "ultimo_dia" if eh_dia_final else "ultimos"
-    tipo = "Último dia" if eh_dia_final else "Últimos dias"
-    chamada_topo = (
-        f"ÚLTIMO DIA DE INSCRIÇÃO: termina hoje ({data_br}, às {hora_br})"
-        if eh_dia_final
-        else f"ÚLTIMOS DIAS: inscrições encerram {dia_sem} ({data_br}, às {hora_br})"
-    )
+    for dias_rest, exp_dt, base in candidatos:
+        dia_sem = DIAS_SEMANA[exp_dt.weekday()]
+        data_br = exp_dt.strftime("%d/%m")
+        hora_br = exp_dt.strftime("%Hh%M").replace("h00", "h")
 
-    novas_linhas = []
-    for ico, rot, val in base.get("linhas", []):
-        if ico == "cal":
-            novas_linhas.append([
-                "cal",
-                "Prazo final",
-                f"hoje ({data_br}), às {hora_br}" if eh_dia_final else f"até {dia_sem}, {data_br}, às {hora_br}",
-            ])
-        else:
-            novas_linhas.append([ico, rot, val])
+        eh_dia_final = dias_rest == 0
+        selo = "ultimo_dia" if eh_dia_final else "ultimos"
+        tipo = "Último dia" if eh_dia_final else "Últimos dias"
+        chamada_topo = (
+            f"ÚLTIMO DIA DE INSCRIÇÃO: termina hoje ({data_br}, às {hora_br})"
+            if eh_dia_final
+            else f"ÚLTIMOS DIAS: inscrições encerram {dia_sem} ({data_br}, às {hora_br})"
+        )
 
-    cidade_curta = base.get("local", "").split("•")[0].strip() or base["orgao"].title()
-    titulo = (
-        f"{cidade_curta}: inscrições terminam hoje ({data_br})"
-        if eh_dia_final
-        else f"{cidade_curta}: inscrições terminam {dia_sem} ({data_br})"
-    )
+        novas_linhas = []
+        for ico, rot, val in base.get("linhas", []):
+            if ico == "cal":
+                novas_linhas.append([
+                    "cal",
+                    "Prazo final",
+                    f"hoje ({data_br}), às {hora_br}" if eh_dia_final else f"até {dia_sem}, {data_br}, às {hora_br}",
+                ])
+            else:
+                novas_linhas.append([ico, rot, val])
 
-    corpo_linhas = [ln for ln in base.get("legenda", "").splitlines()[1:] if ln.strip()]
-    nova_legenda = f"{chamada_topo} o prazo do concurso — {base['orgao']} ({base.get('local', '')})!\n\n" + "\n".join(corpo_linhas)
+        cidade_curta = base.get("local", "").split("•")[0].strip() or base["orgao"].title()
+        titulo = (
+            f"{cidade_curta}: inscrições terminam hoje ({data_br})"
+            if eh_dia_final
+            else f"{cidade_curta}: inscrições terminam {dia_sem} ({data_br})"
+        )
 
-    novo = dict(base)
-    novo.update({
-        "id": novo_id,
-        "data": data_post.isoformat(),
-        "hora": "12:15",
-        "titulo": titulo,
-        "tipo": tipo,
-        "selo": selo,
-        "linhas": novas_linhas,
-        "fonte_conferida_em": datetime.datetime.now(TZ).date().isoformat(),
-        "legenda": nova_legenda,
-    })
-    return novo
+        corpo_linhas = [ln for ln in base.get("legenda", "").splitlines()[1:] if ln.strip()]
+        nova_legenda = f"{chamada_topo} o prazo do concurso — {base['orgao']} ({base.get('local', '')})!\n\n" + "\n".join(corpo_linhas)
+
+        novo = dict(base)
+        novo.update({
+            "id": novo_id,
+            "data": data_post.isoformat(),
+            "hora": "12:15",
+            "titulo": titulo,
+            "tipo": tipo,
+            "selo": selo,
+            "linhas": novas_linhas,
+            "fonte_conferida_em": datetime.datetime.now(TZ).date().isoformat(),
+            "legenda": nova_legenda,
+        })
+        # Só retorna se o Fiscal Independente aprovar (ex.: >= 5 dias desde a abertura e sem alerta duplicado!)
+        if fiscal.avaliar_post(novo, historico, data_post)[0]:
+            return novo
+    return None
 
 
 def tentar_agenda_abertos(
@@ -975,30 +1261,25 @@ def tentar_agenda_abertos(
     agora: datetime.datetime,
     conteudo: list[dict],
     fila_posts: list[dict],
+    historico: list[dict],
 ) -> dict | None:
-    # Evita publicar duas agendas em menos de 4 dias
-    for n in conteudo:
-        if n.get("modelo") == "agenda" and n.get("selo") == "agenda":
-            try:
-                d = datetime.date.fromisoformat(n.get("data", ""))
-                if abs((data_post - d).days) < 4:
-                    return None
-            except ValueError:
-                pass
-
-    abertos_por_orgao: dict[str, tuple[datetime.datetime, dict]] = {}
+    abertos_por_chave: dict[str, tuple[datetime.datetime, dict]] = {}
     for n in conteudo:
         if n.get("modelo") != "noticia" or not n.get("orgao") or not n.get("expira_em"):
+            continue
+        if fiscal.verificar_texto_truncado(n):
             continue
         exp_dt = parse_expira(n.get("expira_em"))
         if not exp_dt or exp_dt <= agora or exp_dt.date() < data_post:
             continue
-        abertos_por_orgao[n["orgao"]] = (exp_dt, n)
+        ch = sorted(fiscal.chaves_topico(n))
+        chave_unica = ch[0] if ch else n["orgao"]
+        abertos_por_chave[chave_unica] = (exp_dt, n)
 
-    if not abertos_por_orgao:
+    if len(abertos_por_chave) < 3:
         return None
 
-    ordenados = sorted(abertos_por_orgao.values(), key=lambda x: x[0])[:5]
+    ordenados = sorted(abertos_por_chave.values(), key=lambda x: x[0])[:5]
     novo_id = prox_id("N", conteudo, fila_posts)
 
     itens = []
@@ -1027,7 +1308,7 @@ def tentar_agenda_abertos(
         "#concursosabertos #concursosrs #concursossc #agendadeconcursos #concursopublico #diretonaquestao"
     )
 
-    return {
+    candidato = {
         "id": novo_id,
         "modelo": "agenda",
         "data": data_post.isoformat(),
@@ -1046,6 +1327,7 @@ def tentar_agenda_abertos(
         "fonte_conferida_em": datetime.datetime.now(TZ).date().isoformat(),
         "legenda": legenda,
     }
+    return candidato if fiscal.avaliar_post(candidato, historico, data_post)[0] else None
 
 
 def criar_questao_reserva(
@@ -1107,20 +1389,34 @@ def escolher_noticia_1215(
     agora: datetime.datetime,
     conteudo: list[dict],
     fila_posts: list[dict],
+    novos_rodada: list[dict],
 ) -> dict | None:
-    # 1) Prioridade máxima: alerta de encerramento iminente (0 a 3 dias)
-    p = tentar_alerta_ultimos_dias(dt_alvo, agora, conteudo, fila_posts)
+    historico = historico_para_fiscal(conteudo, fila_posts, novos_rodada)
+
+    # Verifica se as últimas 2 notícias foram regionais (RS/SC) para alternar com Nacional quando houver
+    ultimas_noticias = [n for n in conteudo if n.get("modelo") == "noticia"][-2:]
+    preferir_nac = len(ultimas_noticias) == 2 and all(n.get("regiao") in ("RS", "SC") for n in ultimas_noticias)
+
+    # 1) Alerta único de encerramento iminente (somente se passar na quarentena de 5 dias do Fiscal!)
+    p = tentar_alerta_ultimos_dias(dt_alvo, agora, conteudo, fila_posts, historico)
     if p:
         return p
-    # 2) Descoberta ao vivo nos portais oficiais + leitura do PDF do edital (Objetiva e Legalle)
-    p = descobrir_edital_objetiva(dt_alvo, agora, conteudo, fila_posts)
+    # 2) Descoberta automática de concursos inéditos: Objetiva (PDF), Legalle (PDF) e PCI Concursos (RS + Nacional)
+    if preferir_nac:
+        p = descobrir_edital_pci(dt_alvo, agora, conteudo, fila_posts, historico, preferir_nacional=True)
+        if p:
+            return p
+    p = descobrir_edital_objetiva(dt_alvo, agora, conteudo, fila_posts, historico)
     if p:
         return p
-    p = descobrir_edital_legalle(dt_alvo, agora, conteudo, fila_posts)
+    p = descobrir_edital_legalle(dt_alvo, agora, conteudo, fila_posts, historico)
     if p:
         return p
-    # 3) Agenda dos concursos abertos conferidos
-    return tentar_agenda_abertos(dt_alvo, agora, conteudo, fila_posts)
+    p = descobrir_edital_pci(dt_alvo, agora, conteudo, fila_posts, historico, preferir_nacional=preferir_nac)
+    if p:
+        return p
+    # 3) Agenda dos concursos abertos conferidos (respeitando intervalo mínimo de 6 dias do Fiscal)
+    return tentar_agenda_abertos(dt_alvo, agora, conteudo, fila_posts, historico)
 
 
 def main() -> None:
@@ -1140,7 +1436,7 @@ def main() -> None:
         if dt_alvo == hoje and (agora.hour, agora.minute) >= (12, 10):
             continue
         if not tem_post_no_slot(fila_posts, novos, dt_alvo.isoformat(), "12:15"):
-            post_1215 = escolher_noticia_1215(dt_alvo, agora, conteudo, fila_posts)
+            post_1215 = escolher_noticia_1215(dt_alvo, agora, conteudo, fila_posts, novos)
             if post_1215:
                 conteudo.append(post_1215)
                 novos.append(post_1215)

@@ -28,6 +28,8 @@ import urllib.parse
 import urllib.request
 from zoneinfo import ZoneInfo
 
+from modelo import guardiao
+
 # Token de Login Unificado/Facebook (começa com "EAA") usa graph.facebook.com;
 # token de "Login do Instagram" (começa com "IG") usa graph.instagram.com.
 _TK = os.environ.get("IG_TOKEN", "").strip()
@@ -219,6 +221,22 @@ def minutos_desde_ultima_publicacao(fila, agora_dt):
     return (agora_dt - max(ultimas)).total_seconds() / 60
 
 
+def buscar_ultimos_posts_ig(ig_id, limite=12):
+    """Consulta as últimas legendas reais do perfil no Instagram para o Guardião Anti-Spam."""
+    params = urllib.parse.urlencode({
+        "fields": "id,caption,timestamp",
+        "limit": str(limite),
+        "access_token": TOKEN,
+    })
+    url = f"{API}/{ig_id}/media?{params}"
+    try:
+        with urllib.request.urlopen(urllib.request.Request(url), timeout=25) as r:
+            return json.loads(r.read().decode()).get("data", [])
+    except Exception as exc:
+        print(f"Aviso: não foi possível consultar histórico ao vivo do IG para o Guardião ({exc}). Usando fila.json.")
+        return []
+
+
 def salvar_fila(fila):
     with open(FILA, "w", encoding="utf-8") as f:
         json.dump(fila, f, ensure_ascii=False, indent=2)
@@ -325,8 +343,31 @@ def main():
             )
             return
 
-    post = sorted(candidatos, key=lambda p: chave_agendamento(p, horario_padrao))[0]
-    print(f"🚀 Publicando {post['id']} — {post['titulo']} (Aprovado por {post.get('aprovado_por') or 'Admin'}) ...")
+    posts_reais_ig = buscar_ultimos_posts_ig(ig_id) if MODO == "postar" else []
+    post_escolhido = None
+    mudou_guardiao = False
+    for cand in sorted(candidatos, key=lambda p: chave_agendamento(p, horario_padrao)):
+        if MODO == "postar" and not POST_ID:
+            ok_g, motivo_g = guardiao.autorizar_publicacao(cand, fila["posts"], agora_dt, posts_reais_ig)
+            if not ok_g:
+                print(f"🛡️ GUARDIÃO ANTI-SPAM BARROU {cand['id']} ({cand['titulo']}): {motivo_g}")
+                cand["status"] = "bloqueado_guardiao"
+                cand["aprovado"] = False
+                cand["motivo_veto"] = motivo_g
+                mudou_guardiao = True
+                continue
+        post_escolhido = cand
+        break
+
+    if mudou_guardiao:
+        salvar_fila(fila)
+
+    if not post_escolhido:
+        print("Nenhum candidato passou pelo Guardião Anti-Spam neste ciclo. Encerrando com segurança.")
+        return
+
+    post = post_escolhido
+    print(f"🚀 Publicando {post['id']} — {post['titulo']} (Aprovado por {post.get('aprovado_por') or 'Fiscal'}) ...")
     media_id = publicar(ig_id, post, base)
 
     post["status"] = "publicado"

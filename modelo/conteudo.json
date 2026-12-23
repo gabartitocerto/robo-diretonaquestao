@@ -3682,5 +3682,93 @@
   "fonte_conferida_em": "2026-12-22",
   "semana": "9",
   "legenda": "ÚLTIMOS DIAS: inscrições encerram sexta (25/12, às 18h) o prazo do concurso — IPREC • CACHOEIRINHA (Cachoeirinha • RS (Grande POA))!\n\n🏛️ Órgão: Instituto de Previdência dos Servidores Públicos Municipais de Cachoeirinha (IPREC)\n💼 Cargo: Agente Previdenciário (40h semanais, regime estatutário, cadastro reserva)\n💰 Vencimento básico: R$ 3.348,51 + auxílio-alimentação (R$ 41,70/dia), vale-transporte, auxílio-escolar, gratificação por escolaridade e plano de carreira\n🎓 Requisito: Ensino Médio completo\n🗓️ Inscrições: até 25/12/2026, às 18h, no site do Instituto Legalle\n💳 Taxa: R$ 100,00 (pagamento até 28/12/2026)\n📝 Prova objetiva: 24/01/2027 (50 questões: Português, Informática, Legislação e Específicos)\n📰 Fonte: Edital do Concurso Público nº 01/2026 do IPREC Cachoeirinha/RS, organizado pelo Instituto Legalle (institutolegalle.org.br). Leia o edital antes de se inscrever.\n📌 Mande para quem mora na Região Metropolitana de Porto Alegre e quer concurso de nível médio!\n📲 Quer 10 questões grátis? Mande QUERO no nosso direct que o link chega na hora (também está na bio).\n#cachoeirinhars #concursosrs #grandepoa #legalle #concursopublico #nivelmedio"
+ },
+ {
+  "id": "N62",
+  "modelo": "noticia",
+  "data": "2026-12-23",
+  "hora": "12:15",
+  "titulo": "Câmara de Porto Alegre/RS: banca FCC definida para novo concurso em 14 cargos",
+  "materia": "Notícia • RS",
+  "tipo": "Banca definida",
+  "selo": "previsto",
+  "regiao": "RS",
+  "orgao": "CÂMARA DE PORTO ALEGRE",
+  "local": "Porto Alegre • RS",
+  "cargo": "14 cargos • Fund. a Superior",
+  "tam_cargo": 58,
+  "rotulo_salario": "Básicos de<br>referência",
+  "salario": "R$ 3.103 a R$ 3.910+",
+  "tam_salario": 52,
+  "faixa": "NÍVEL FUNDAMENTAL, MÉDIO, TÉCNICO E SUPERIOR",
+  "tam_faixa": 26,
+  "tam_linha": 34,
+  "linhas": [
+   [
+    "banca",
+    "Banca contratada",
+    "Fundação Carlos Chagas (FCC)"
+   ],
+   [
+    "vagas",
+    "Destaques previstos",
+    "Ajudante e Assistente Legislativo"
+   ],
+   [
+    "cal",
+    "Situação atual",
+    "Banca oficializada • edital em 2027"
+   ]
+  ],
+  "banca": "FCC",
+  "fonte": "Dispensa nº 44/2026 (DOPA)",
+  "fonte_fila": "Súmula de Dispensa de Licitação nº 44/2026 – Câmara Municipal de Porto Alegre • FCC",
+  "fonte_conferida_em": "2026-12-23",
+  "semana": "9",
+  "legenda": "BANCA DEFINIDA EM PORTO ALEGRE: a Câmara Municipal de Porto Alegre (CMPA) oficializou a Fundação Carlos Chagas (FCC) como banca do seu novo concurso público!\n\n🏛️ Órgão: Câmara Municipal de Porto Alegre/RS\n📋 Banca contratada: Fundação Carlos Chagas (FCC) — mudou do último concurso de 2022, que foi da Legalle\n🎯 Planejamento para 14 cargos (vagas imediatas + cadastro de reserva):\n• Nível Fundamental: Ajudante Legislativo I (4 vagas imediatas + CR, básico de referência R$ 3.103,10 + benefícios, sem redação) e Oficial de Transportes I\n• Nível Médio/Técnico: Assistente Legislativo I (básico de referência R$ 3.910,80 + benefícios), Técnico em Informática e Eletrotécnico\n• Nível Superior: Assessor Legislativo I, Analista de TI, Contador I, Engenheiro Civil, Jornalista, Médico e Procurador\n🗓️ Previsão do edital: início de 2027\n\n📰 Fonte: Súmula de Dispensa de Licitação nº 44/2026 e extrato contratual publicados no Diário Oficial de Porto Alegre (DOPA).\n\n📌 Salve para acompanhar a saída do edital e mande para quem quer vaga pública na capital!\n📲 Quer treinar 10 questões grátis por dia no padrão da banca? Mande QUERO no nosso direct que o link chega na hora (também está na bio).\n\n#camarapoa #portoalegre #concursosrs #fcc #concursopublico #diretonaquestao"
+ },
+ {
+  "id": "N63",
+  "modelo": "noticia",
+  "data": "2026-12-24",
+  "hora": "12:15",
+  "titulo": "PRF e Polícia Federal: MP cria 1.600 novos cargos e reforça expectativa para 2027",
+  "materia": "Notícia • Nacional",
+  "tipo": "Concurso previsto",
+  "selo": "previsto",
+  "regiao": "BR",
+  "orgao": "PRF E POLÍCIA FEDERAL",
+  "local": "Brasil • Carreira Policial",
+  "cargo": "1.600 novos cargos criados",
+  "tam_cargo": 58,
+  "rotulo_salario": "Subsídios<br>iniciais",
+  "salario": "até R$ 14,7 mil+",
+  "tam_salario": 62,
+  "faixa": "1.000 CARGOS NA PRF + 600 CARGOS NA PF",
+  "tam_faixa": 28,
+  "tam_linha": 34,
+  "linhas": [
+   [
+    "vagas",
+    "Novos cargos (MP 1.405)",
+    "1.000 na PRF e 600 na PF"
+   ],
+   [
+    "banca",
+    "Escolaridade",
+    "Nível superior (qualquer área)"
+   ],
+   [
+    "cal",
+    "Previsão oficial",
+    "Prioridade para editais em 2027"
+   ]
+  ],
+  "banca": "Cebraspe (última)",
+  "fonte": "MP nº 1.405/2026 (DOU)",
+  "fonte_fila": "Medida Provisória nº 1.405/2026 (Diário Oficial da União) • PRF e PF",
+  "fonte_conferida_em": "2026-12-23",
+  "semana": "9",
+  "legenda": "MOVIMENTAÇÃO FORTE NAS POLÍCIAS DA UNIÃO: a Medida Provisória nº 1.405/2026 criou 1.600 novos cargos efetivos na PRF e na Polícia Federal agora em dezembro!\n\n🚓 Polícia Rodoviária Federal (PRF):\n• 1.000 novos cargos de Policial Rodoviário Federal criados pela MP 1.405/2026\n• EC nº 142/2026 ampliou a atuação ostensiva da PRF também para ferrovias e hidrovias federais\n• Pedido de 533 vagas em análise no MGI (269 Policial + 264 Agente Administrativo) e prioridade sinalizada para 2027\n\n🦅 Polícia Federal (PF):\n• 600 novos cargos criados na MP 1.405/2026: 290 Agente, 165 Perito, 100 Escrivão, 35 Delegado e 10 Papiloscopista\n• Subsídios iniciais na faixa de R$ 14,7 mil (Agente/Escrivão/Papiloscopista) a R$ 27,8 mil (Delegado/Perito)\n• Direção-Geral declarou em 18/12 expectativa de novo concurso em 2027 (ainda aguardando autorização formal do MGI)\n\n📰 Fonte: Medida Provisória nº 1.405/2026 e Emenda Constitucional nº 142/2026, publicadas no Diário Oficial da União (DOU).\n\n📌 Salve para acompanhar a autorização e mande para quem sonha com carreira policial federal!\n📲 Quer treinar 10 questões grátis por dia? Mande QUERO no nosso direct que o link chega na hora (também está na bio).\n\n#concursoprf #concursopf #policiarodoviariafederal #policiafederal #carreiraspoliciais #concursopublico"
  }
 ]

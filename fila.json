@@ -1492,11 +1492,12 @@
       "status": "aprovado",
       "aprovado": true,
       "aprovado_em": "2026-11-20T23:30:00-03:00",
-      "aprovado_por": "Admin (aprovado ao aceitar a proposta no GitHub)",
+      "aprovado_por": "Agente Fiscal Independente v1",
       "publicado_em": null,
       "media_id": null,
       "fonte_conferida_em": "2026-11-20",
-      "fonte": "Questão inédita do app Direto na Questão (estilo Fundatec) • lógica proposicional"
+      "fonte": "Questão inédita do app Direto na Questão (estilo Fundatec) • lógica proposicional",
+      "fiscalizado_em": "2026-12-23T01:42:11-03:00"
     },
     {
       "id": "N32",
@@ -2086,11 +2087,12 @@
       "status": "aprovado",
       "aprovado": true,
       "aprovado_em": "2026-11-23T01:47:10-03:00",
-      "aprovado_por": "Admin (aprovado no chat)",
+      "aprovado_por": "Agente Fiscal Independente v1",
       "publicado_em": null,
       "media_id": null,
       "fonte_conferida_em": "2026-11-23",
-      "fonte": "Questão inédita do app Direto na Questão (estilo Legalle) • concordância verbal"
+      "fonte": "Questão inédita do app Direto na Questão (estilo Legalle) • concordância verbal",
+      "fiscalizado_em": "2026-12-23T01:42:11-03:00"
     },
     {
       "id": "N50",
@@ -2940,11 +2942,12 @@
       "status": "aprovado",
       "aprovado": true,
       "aprovado_em": "2026-12-01T07:12:06-03:00",
-      "aprovado_por": "Rotina automática (autorizada pelo dono em 26/11/2026)",
+      "aprovado_por": "Agente Fiscal Independente v1",
       "publicado_em": null,
       "media_id": null,
       "fonte_conferida_em": "2026-12-01",
-      "fonte": "Questão inédita do app Direto na Questão (estilo Legalle) • Meio (advérbio) é invariável; meio/meia (numeral) concorda com o substantivo."
+      "fonte": "Questão inédita do app Direto na Questão (estilo Legalle) • Meio (advérbio) é invariável; meio/meia (numeral) concorda com o substantivo.",
+      "fiscalizado_em": "2026-12-23T01:42:11-03:00"
     },
     {
       "id": "Q32",
@@ -2964,11 +2967,12 @@
       "status": "aprovado",
       "aprovado": true,
       "aprovado_em": "2026-12-01T07:12:06-03:00",
-      "aprovado_por": "Rotina automática (autorizada pelo dono em 26/11/2026)",
+      "aprovado_por": "Agente Fiscal Independente v1",
       "publicado_em": null,
       "media_id": null,
       "fonte_conferida_em": "2026-12-01",
-      "fonte": "Questão inédita do app Direto na Questão (estilo FCC) • Conjuntos: n(A∪B) = n(A) + n(B) − n(A∩B)."
+      "fonte": "Questão inédita do app Direto na Questão (estilo FCC) • Conjuntos: n(A∪B) = n(A) + n(B) − n(A∩B).",
+      "fiscalizado_em": "2026-12-23T01:42:11-03:00"
     },
     {
       "id": "Q33",
@@ -2988,11 +2992,12 @@
       "status": "aprovado",
       "aprovado": true,
       "aprovado_em": "2026-12-01T07:12:06-03:00",
-      "aprovado_por": "Rotina automática (autorizada pelo dono em 26/11/2026)",
+      "aprovado_por": "Agente Fiscal Independente v1",
       "publicado_em": null,
       "media_id": null,
       "fonte_conferida_em": "2026-12-01",
-      "fonte": "Questão inédita do app Direto na Questão (estilo Objetiva) • CF, art. 37, VIII."
+      "fonte": "Questão inédita do app Direto na Questão (estilo Objetiva) • CF, art. 37, VIII.",
+      "fiscalizado_em": "2026-12-23T01:42:11-03:00"
     },
     {
       "id": "Q34",
@@ -3012,11 +3017,12 @@
       "status": "aprovado",
       "aprovado": true,
       "aprovado_em": "2026-12-01T07:12:06-03:00",
-      "aprovado_por": "Rotina automática (autorizada pelo dono em 26/11/2026)",
+      "aprovado_por": "Agente Fiscal Independente v1",
       "publicado_em": null,
       "media_id": null,
       "fonte_conferida_em": "2026-12-01",
-      "fonte": "Questão inédita do app Direto na Questão (estilo Fundatec) • Atalhos do Windows: Win+L bloqueia a sessão."
+      "fonte": "Questão inédita do app Direto na Questão (estilo Fundatec) • Atalhos do Windows: Win+L bloqueia a sessão.",
+      "fiscalizado_em": "2026-12-23T01:42:11-03:00"
     },
     {
       "id": "Q35",
@@ -3036,11 +3042,12 @@
       "status": "aprovado",
       "aprovado": true,
       "aprovado_em": "2026-12-01T07:12:06-03:00",
-      "aprovado_por": "Rotina automática (autorizada pelo dono em 26/11/2026)",
+      "aprovado_por": "Agente Fiscal Independente v1",
       "publicado_em": null,
       "media_id": null,
       "fonte_conferida_em": "2026-12-01",
-      "fonte": "Questão inédita do app Direto na Questão (estilo FCC) • CF, art. 37, §6º."
+      "fonte": "Questão inédita do app Direto na Questão (estilo FCC) • CF, art. 37, §6º.",
+      "fiscalizado_em": "2026-12-23T01:42:11-03:00"
     },
     {
       "id": "Q36",
@@ -3060,11 +3067,12 @@
       "status": "aprovado",
       "aprovado": true,
       "aprovado_em": "2026-12-01T07:12:06-03:00",
-      "aprovado_por": "Rotina automática (autorizada pelo dono em 26/11/2026)",
+      "aprovado_por": "Agente Fiscal Independente v1",
       "publicado_em": null,
       "media_id": null,
       "fonte_conferida_em": "2026-12-01",
-      "fonte": "Questão inédita do app Direto na Questão (estilo Objetiva) • Divisão proporcional: valor total ÷ soma das partes."
+      "fonte": "Questão inédita do app Direto na Questão (estilo Objetiva) • Divisão proporcional: valor total ÷ soma das partes.",
+      "fiscalizado_em": "2026-12-23T01:42:11-03:00"
     },
     {
       "id": "Q37",
@@ -3084,11 +3092,12 @@
       "status": "aprovado",
       "aprovado": true,
       "aprovado_em": "2026-12-01T07:12:06-03:00",
-      "aprovado_por": "Rotina automática (autorizada pelo dono em 26/11/2026)",
+      "aprovado_por": "Agente Fiscal Independente v1",
       "publicado_em": null,
       "media_id": null,
       "fonte_conferida_em": "2026-12-01",
-      "fonte": "Questão inédita do app Direto na Questão (estilo Legalle) • CTN, art. 16."
+      "fonte": "Questão inédita do app Direto na Questão (estilo Legalle) • CTN, art. 16.",
+      "fiscalizado_em": "2026-12-23T01:42:11-03:00"
     },
     {
       "id": "M01",
@@ -3303,13 +3312,14 @@
       "status": "aprovado",
       "aprovado": true,
       "aprovado_em": "2026-12-04T07:08:46-03:00",
-      "aprovado_por": "Rotina automática (autorizada pelo dono em 26/11/2026)",
+      "aprovado_por": "Agente Fiscal Independente v1",
       "publicado_em": null,
       "media_id": null,
       "fonte_conferida_em": "2026-12-04",
       "fonte": "Edital de Abertura do Concurso Público nº 01/2026 da Prefeitura de Três Arroios • Fundatec",
       "expira_em": "2026-12-30 17:00",
-      "video_url": "posts/N54/slide-1.mp4"
+      "video_url": "posts/N54/slide-1.mp4",
+      "fiscalizado_em": "2026-12-23T01:42:11-03:00"
     },
     {
       "id": "Q38",
@@ -3329,11 +3339,12 @@
       "status": "aprovado",
       "aprovado": true,
       "aprovado_em": "2026-12-04T07:08:46-03:00",
-      "aprovado_por": "Rotina automática (autorizada pelo dono em 26/11/2026)",
+      "aprovado_por": "Agente Fiscal Independente v1",
       "publicado_em": null,
       "media_id": null,
       "fonte_conferida_em": "2026-12-04",
-      "fonte": "Questão inédita do app Direto na Questão (estilo Fundatec) • Funcionamento de referências relativas e absolutas no Excel."
+      "fonte": "Questão inédita do app Direto na Questão (estilo Fundatec) • Funcionamento de referências relativas e absolutas no Excel.",
+      "fiscalizado_em": "2026-12-23T01:42:11-03:00"
     },
     {
       "id": "Q39",
@@ -3353,11 +3364,12 @@
       "status": "aprovado",
       "aprovado": true,
       "aprovado_em": "2026-12-04T07:08:46-03:00",
-      "aprovado_por": "Rotina automática (autorizada pelo dono em 26/11/2026)",
+      "aprovado_por": "Agente Fiscal Independente v1",
       "publicado_em": null,
       "media_id": null,
       "fonte_conferida_em": "2026-12-04",
-      "fonte": "Questão inédita do app Direto na Questão (estilo Cebraspe) • CF/1988, art. 5º, LVII."
+      "fonte": "Questão inédita do app Direto na Questão (estilo Cebraspe) • CF/1988, art. 5º, LVII.",
+      "fiscalizado_em": "2026-12-23T01:42:11-03:00"
     },
     {
       "id": "Q40",
@@ -3377,11 +3389,12 @@
       "status": "aprovado",
       "aprovado": true,
       "aprovado_em": "2026-12-04T07:08:46-03:00",
-      "aprovado_por": "Rotina automática (autorizada pelo dono em 26/11/2026)",
+      "aprovado_por": "Agente Fiscal Independente v1",
       "publicado_em": null,
       "media_id": null,
       "fonte_conferida_em": "2026-12-04",
-      "fonte": "Questão inédita do app Direto na Questão (estilo Objetiva) • Gramática normativa: emprego da vírgula."
+      "fonte": "Questão inédita do app Direto na Questão (estilo Objetiva) • Gramática normativa: emprego da vírgula.",
+      "fiscalizado_em": "2026-12-23T01:42:11-03:00"
     },
     {
       "id": "Q41",
@@ -3401,11 +3414,12 @@
       "status": "aprovado",
       "aprovado": true,
       "aprovado_em": "2026-12-04T07:08:46-03:00",
-      "aprovado_por": "Rotina automática (autorizada pelo dono em 26/11/2026)",
+      "aprovado_por": "Agente Fiscal Independente v1",
       "publicado_em": null,
       "media_id": null,
       "fonte_conferida_em": "2026-12-04",
-      "fonte": "Questão inédita do app Direto na Questão (estilo FCC) • CF/1988, art. 37, caput."
+      "fonte": "Questão inédita do app Direto na Questão (estilo FCC) • CF/1988, art. 37, caput.",
+      "fiscalizado_em": "2026-12-23T01:42:11-03:00"
     },
     {
       "id": "L01",
@@ -3590,11 +3604,12 @@
       "status": "aprovado",
       "aprovado": true,
       "aprovado_em": "2026-12-13T07:07:32-03:00",
-      "aprovado_por": "Rotina automática (autorizada pelo dono em 26/11/2026)",
+      "aprovado_por": "Agente Fiscal Independente v1",
       "publicado_em": null,
       "media_id": null,
       "fonte_conferida_em": "2026-12-13",
-      "fonte": "Questão inédita do app Direto na Questão (estilo Objetiva) • Acordo Ortográfico da Língua Portuguesa; VOLP."
+      "fonte": "Questão inédita do app Direto na Questão (estilo Objetiva) • Acordo Ortográfico da Língua Portuguesa; VOLP.",
+      "fiscalizado_em": "2026-12-23T01:42:11-03:00"
     },
     {
       "id": "Q43",
@@ -3614,11 +3629,12 @@
       "status": "aprovado",
       "aprovado": true,
       "aprovado_em": "2026-12-13T07:07:32-03:00",
-      "aprovado_por": "Rotina automática (autorizada pelo dono em 26/11/2026)",
+      "aprovado_por": "Agente Fiscal Independente v1",
       "publicado_em": null,
       "media_id": null,
       "fonte_conferida_em": "2026-12-13",
-      "fonte": "Questão inédita do app Direto na Questão (estilo Legalle) • Aritmética: mínimo múltiplo comum (MMC)."
+      "fonte": "Questão inédita do app Direto na Questão (estilo Legalle) • Aritmética: mínimo múltiplo comum (MMC).",
+      "fiscalizado_em": "2026-12-23T01:42:11-03:00"
     },
     {
       "id": "Q44",
@@ -3638,11 +3654,12 @@
       "status": "aprovado",
       "aprovado": true,
       "aprovado_em": "2026-12-13T07:07:32-03:00",
-      "aprovado_por": "Rotina automática (autorizada pelo dono em 26/11/2026)",
+      "aprovado_por": "Agente Fiscal Independente v1",
       "publicado_em": null,
       "media_id": null,
       "fonte_conferida_em": "2026-12-13",
-      "fonte": "Questão inédita do app Direto na Questão (estilo Fundatec) • STF, Súmula Vinculante nº 13; CF/1988, art. 37, caput."
+      "fonte": "Questão inédita do app Direto na Questão (estilo Fundatec) • STF, Súmula Vinculante nº 13; CF/1988, art. 37, caput.",
+      "fiscalizado_em": "2026-12-23T01:42:11-03:00"
     },
     {
       "id": "L06",
@@ -3832,8 +3849,8 @@
       "story": "posts/N61/story.jpg",
       "legenda": "posts/N61/legenda.txt",
       "legenda_texto": "ÚLTIMOS DIAS: inscrições encerram sexta (25/12, às 18h) o prazo do concurso — IPREC • CACHOEIRINHA (Cachoeirinha • RS (Grande POA))!\n\n🏛️ Órgão: Instituto de Previdência dos Servidores Públicos Municipais de Cachoeirinha (IPREC)\n💼 Cargo: Agente Previdenciário (40h semanais, regime estatutário, cadastro reserva)\n💰 Vencimento básico: R$ 3.348,51 + auxílio-alimentação (R$ 41,70/dia), vale-transporte, auxílio-escolar, gratificação por escolaridade e plano de carreira\n🎓 Requisito: Ensino Médio completo\n🗓️ Inscrições: até 25/12/2026, às 18h, no site do Instituto Legalle\n💳 Taxa: R$ 100,00 (pagamento até 28/12/2026)\n📝 Prova objetiva: 24/01/2027 (50 questões: Português, Informática, Legislação e Específicos)\n📰 Fonte: Edital do Concurso Público nº 01/2026 do IPREC Cachoeirinha/RS, organizado pelo Instituto Legalle (institutolegalle.org.br). Leia o edital antes de se inscrever.\n📌 Mande para quem mora na Região Metropolitana de Porto Alegre e quer concurso de nível médio!\n📲 Quer 10 questões grátis? Mande QUERO no nosso direct que o link chega na hora (também está na bio).\n#cachoeirinhars #concursosrs #grandepoa #legalle #concursopublico #nivelmedio",
-      "status": "aprovado",
-      "aprovado": true,
+      "status": "vetado_fiscal",
+      "aprovado": false,
       "aprovado_em": "2026-12-22T16:55:36-03:00",
       "aprovado_por": "Piloto automático na nuvem (GitHub)",
       "publicado_em": null,
@@ -3841,7 +3858,9 @@
       "fonte_conferida_em": "2026-12-22",
       "fonte": "Edital de Concurso Público nº 01/2026 – Instituto de Previdência dos Servidores Públicos Municipais de Cachoeirinha (IPREC) • Instituto Legalle",
       "expira_em": "2026-12-25 18:00",
-      "video_url": "posts/N61/slide-1.mp4"
+      "video_url": "posts/N61/slide-1.mp4",
+      "fiscalizado_em": "2026-12-23T01:42:11-03:00",
+      "motivo_veto": "Anti-spam 5 dias: mesmo tópico (cidade:cachoeirinha) já saiu/agendado em N58 (2026-12-20, há 3d).; Anti-spam 5 dias: mesmo tópico (cidade:cachoeirinha) já saiu/agendado em N59 (2026-12-21, há 2d).; Anti-spam 5 dias: mesmo tópico (cidade:cachoeirinha) já saiu/agendado em N60 (2026-12-22, há 1d)."
     }
   ]
 }
