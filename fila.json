@@ -3989,6 +3989,32 @@
       "expira_em": "2027-02-04 23:59",
       "video_url": "posts/N66/slide-1.mp4",
       "fiscalizado_em": "2026-12-26T14:54:46-03:00"
+    },
+    {
+      "id": "N67",
+      "semana": "9",
+      "materia": "Notícia • RS",
+      "tipo": "Inscrições abertas",
+      "data": "2026-12-29",
+      "hora": "12:15",
+      "titulo": "Brochier/RS: 14 vagas com salários de até R$ 3.560,09",
+      "slides": [
+        "posts/N67/slide-1.jpg"
+      ],
+      "story": "posts/N67/story.jpg",
+      "legenda": "posts/N67/legenda.txt",
+      "legenda_texto": "INSCRIÇÕES ABERTAS: Prefeitura de Brochier - RS abre concurso com 14 vagas para professores!\n\n🏛️ Órgão: Prefeitura de Brochier\n🎯 Oportunidades: 14 vagas (Professor)\n🎓 Escolaridade: Médio / Superior\n💰 Remuneração: até R$ 3.560,09\n🗓️ Inscrições: até 13/01/2027\n💳 Taxa: R$ 74,10\n📝 Prova prevista: 13 de fevereiro de 2027\n\n📰 Fonte: Edital oficial divulgado pela organizadora (Legalle) — resumo em pciconcursos.com.br/noticias/prefeitura-de-brochier-rs-abre-concurso-com-14-vagas-para-professores. Confira sempre o edital completo antes de se inscrever.\n\n📌 Salve para não perder o prazo e mande para quem estuda para concursos!\n📲 Quer 10 questões grátis? Mande QUERO no nosso direct que o link chega na hora (também está na bio).\n\n#concursosrs #concursopublico #editalaberto #diretonaquestao",
+      "status": "aprovado",
+      "aprovado": true,
+      "aprovado_em": "2026-12-28T20:07:54-03:00",
+      "aprovado_por": "Agente Fiscal Independente v1",
+      "publicado_em": null,
+      "media_id": null,
+      "fonte_conferida_em": "2026-12-28",
+      "fonte": "Prefeitura de Brochier - RS abre concurso com 14 vagas para professores • Legalle",
+      "expira_em": "2027-01-13 23:59",
+      "video_url": "posts/N67/slide-1.mp4",
+      "fiscalizado_em": "2026-12-28T20:07:54-03:00"
     }
   ]
 }
