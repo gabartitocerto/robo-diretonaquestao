@@ -31,3 +31,4 @@
 {"timestamp": "2026-12-26T14:54:46-03:00", "agente": "Agente Fiscal Independente v1", "acao": "aprovar_post", "post_id": "N66", "aprovado": true, "detalhes": ["Aprovado para 2026-12-27 12:15"]}
 {"timestamp": "2026-12-26T20:09:00-03:00", "agente": "Agente Guardião Anti-Spam v1", "acao": "autorizar_publicacao", "post_id": "Q33", "aprovado": true, "detalhes": ["Liberado para publicação em 2026-12-26"]}
 {"timestamp": "2026-12-27T13:03:16-03:00", "agente": "Agente Guardião Anti-Spam v1", "acao": "autorizar_publicacao", "post_id": "N66", "aprovado": true, "detalhes": ["Liberado para publicação em 2026-12-27"]}
+{"timestamp": "2026-12-27T21:17:23-03:00", "agente": "Agente Guardião Anti-Spam v1", "acao": "autorizar_publicacao", "post_id": "Q34", "aprovado": true, "detalhes": ["Liberado para publicação em 2026-12-27"]}
